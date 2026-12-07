@@ -1,30 +1,37 @@
-import { CalendarClock, GitBranch, Sparkles, UserCheck } from 'lucide-react';
+import { Bot, CalendarClock, Compass, GitBranch, UserCheck } from 'lucide-react';
 import type { AutomationKind } from '../../content/automationKinds';
 import { automationKinds } from '../../content/automationKinds';
 import { cn } from '../../lib/cn';
 
-const icons = { scheduled: CalendarClock, rule: GitBranch, approval: UserCheck, ai: Sparkles } as const;
+const icons = { decision: Compass, approval: UserCheck, ai: Bot, rule: GitBranch, scheduled: CalendarClock } as const;
 
-const styles: Record<AutomationKind, { light: string; dark: string }> = {
-  scheduled: { light: 'bg-info-soft text-[#2a5f8c]', dark: 'bg-info/15 text-[#9cc5e8]' },
-  rule: { light: 'bg-paper-3 text-ink-800', dark: 'bg-white/10 text-steel-100' },
-  approval: { light: 'bg-warn-soft text-[#7a5200]', dark: 'bg-warn/15 text-[#f1cd6e]' },
-  ai: { light: 'bg-ok-soft text-[#1d6f57]', dark: 'bg-ok/15 text-[#8fd8bf]' },
+/**
+ * Orange family = people ("Human mind leads"), blue family = agents ("Agents deliver").
+ * Within each family the fill differs, and every tag carries an icon and a text label,
+ * so the meaning never depends on colour alone.
+ */
+const styles: Record<AutomationKind, string> = {
+  decision: 'bg-signal-soft text-signal-700',
+  approval: 'bg-white text-signal-700 ring-1 ring-inset ring-signal/45',
+  ai: 'bg-blue text-white',
+  rule: 'bg-blue-soft text-blue-700',
+  scheduled: 'bg-white text-blue-700 ring-1 ring-inset ring-blue/40',
 };
 
 interface KindTagProps {
   kind: AutomationKind;
+  /** @deprecated The site uses a single light theme; kept for compatibility. */
   tone?: 'light' | 'dark';
   long?: boolean;
   className?: string;
 }
 
-/** Labels how an automated step works: scheduled, rule-based, human approval or AI. */
-export function KindTag({ kind, tone = 'light', long = false, className }: KindTagProps) {
+/** Labels how a step is carried out: human decision, approval checkpoint, AI agent, rule-based or scheduled. */
+export function KindTag({ kind, long = false, className }: KindTagProps) {
   const Icon = icons[kind];
   const info = automationKinds[kind];
   return (
-    <span className={cn('kind-tag', styles[kind][tone], className)} title={info.description}>
+    <span className={cn('kind-tag', styles[kind], className)} title={info.description}>
       <Icon aria-hidden="true" className="size-3" strokeWidth={2} />
       {long ? info.label : info.short}
     </span>
@@ -32,3 +39,4 @@ export function KindTag({ kind, tone = 'light', long = false, className }: KindT
 }
 
 export const kindIcons = icons;
+export const kindStyles = styles;

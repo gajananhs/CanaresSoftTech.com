@@ -84,16 +84,18 @@ export function FactoryOS({ autoplay = true, headingLevel = 'h3' }: FactoryOSPro
         <div className="relative aspect-square">
           <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="absolute inset-0 h-full w-full" aria-hidden="true">
             <defs>
-              <radialGradient id={`${baseId}-core`} cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#1b2935" />
-                <stop offset="100%" stopColor="#101922" />
-              </radialGradient>
+              <filter id={`${baseId}-lift`} x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="1.5" stdDeviation="2" floodColor="#17212b" floodOpacity="0.09" />
+              </filter>
+              <filter id={`${baseId}-core-lift`} x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="10" stdDeviation="14" floodColor="#17212b" floodOpacity="0.1" />
+              </filter>
               <path id={`${baseId}-ring`} d={`M ${C} ${C - R} A ${R} ${R} 0 1 1 ${C - 0.01} ${C - R}`} />
             </defs>
 
             {/* Measurement rings — drafting texture */}
-            <circle cx={C} cy={C} r={R + 54} fill="none" stroke="rgba(255,255,255,0.06)" strokeDasharray="2 6" />
-            <circle cx={C} cy={C} r={R - 70} fill="none" stroke="rgba(255,255,255,0.05)" />
+            <circle cx={C} cy={C} r={R + 54} fill="none" stroke="rgba(23,33,43,0.12)" strokeDasharray="2 6" />
+            <circle cx={C} cy={C} r={R - 70} fill="none" stroke="rgba(23,33,43,0.07)" />
             {Array.from({ length: 72 }).map((_, i) => {
               const a = (i / 72) * Math.PI * 2;
               const r1 = R + 46;
@@ -105,13 +107,13 @@ export function FactoryOS({ autoplay = true, headingLevel = 'h3' }: FactoryOSPro
                   y1={C + r1 * Math.sin(a)}
                   x2={C + r2 * Math.cos(a)}
                   y2={C + r2 * Math.sin(a)}
-                  stroke="rgba(255,255,255,0.12)"
+                  stroke={i % 9 === 0 ? 'rgba(23,33,43,0.3)' : 'rgba(23,33,43,0.14)'}
                   strokeWidth={i % 9 === 0 ? 1.2 : 0.6}
                 />
               );
             })}
 
-            {/* Spokes to the core */}
+            {/* Spokes to the core — information moving to and from the shared record */}
             {lifecycle.map((s, i) => {
               const p = polar(i, R - NODE_R - 6);
               const q = polar(i, CORE_R + 6);
@@ -123,15 +125,15 @@ export function FactoryOS({ autoplay = true, headingLevel = 'h3' }: FactoryOSPro
                   y1={q.y}
                   x2={p.x}
                   y2={p.y}
-                  stroke={on ? '#7cc6d6' : 'rgba(255,255,255,0.14)'}
-                  strokeWidth={on ? 1.6 : 1}
+                  stroke={on ? '#356b91' : '#c7d0d8'}
+                  strokeWidth={on ? 1.8 : 1}
                   className={on && !reduced ? 'flow-dash' : undefined}
                   strokeDasharray={on ? undefined : '3 5'}
                 />
               );
             })}
 
-            {/* Ring arcs */}
+            {/* Ring arcs — the handovers between departments */}
             {lifecycle.map((s, i) => {
               const j = (i + 1) % lifecycle.length;
               const incoming = j === active;
@@ -141,55 +143,79 @@ export function FactoryOS({ autoplay = true, headingLevel = 'h3' }: FactoryOSPro
                   key={s.id}
                   d={arcPath(i, j)}
                   fill="none"
-                  stroke={outgoing ? '#f2581b' : incoming ? 'rgba(242,88,27,0.55)' : 'rgba(255,255,255,0.22)'}
-                  strokeWidth={outgoing || incoming ? 2 : 1.2}
+                  stroke={outgoing ? '#356b91' : incoming ? '#6f9bbd' : '#c7d0d8'}
+                  strokeWidth={outgoing ? 2.2 : incoming ? 1.8 : 1.2}
+                  strokeLinecap="round"
                   className={(outgoing || incoming) && !reduced ? 'flow-dash' : undefined}
                 />
               );
             })}
 
-            {/* Moving material/information tokens around the ring */}
+            {/* Moving information tokens around the ring — agents carrying the work between departments */}
             {!reduced &&
               [0, 1, 2].map((k) => (
-                <circle key={k} r="3" fill="#f2581b">
+                <circle key={k} r="4" fill="#356b91" stroke="#ffffff" strokeWidth="1.5">
                   <animateMotion dur="14s" repeatCount="indefinite" begin={`${-k * 4.6}s`} rotate="auto">
                     <mpath href={`#${baseId}-ring`} />
                   </animateMotion>
                 </circle>
               ))}
 
-            {/* Core */}
-            <circle cx={C} cy={C} r={CORE_R} fill={`url(#${baseId}-core)`} stroke="rgba(255,255,255,0.16)" />
-            <circle cx={C} cy={C} r={CORE_R - 12} fill="none" stroke="rgba(255,255,255,0.07)" strokeDasharray="1 4" />
-            <text x={C} y={C - 22} textAnchor="middle" fill="#ffffff" fontSize="17" fontWeight="700" style={{ fontStretch: '115%' }} letterSpacing="1.5">
+            {/* Core — the shared CANARES Factoryx record */}
+            <circle cx={C} cy={C} r={CORE_R} fill="#ffffff" stroke="#dfe5ea" filter={`url(#${baseId}-core-lift)`} />
+            <circle cx={C} cy={C} r={CORE_R - 12} fill="none" stroke="#c7d0d8" strokeDasharray="1 4" />
+            <text
+              x={C}
+              y={C - 25}
+              textAnchor="middle"
+              fill="#101820"
+              fontSize="16.5"
+              letterSpacing="1.3"
+              style={{ fontWeight: 780, fontStretch: '122%' }}
+            >
               CANARES
             </text>
-            <text x={C} y={C - 2} textAnchor="middle" fill="#f2581b" fontSize="11" fontFamily="IBM Plex Mono, monospace" letterSpacing="3">
-              ERP
+            <line x1={C - 16} y1={C - 13.5} x2={C + 16} y2={C - 13.5} stroke="#c7d0d8" strokeWidth="1" />
+            <text x={C} y={C + 8} textAnchor="middle" fill="#24313d" fontSize="19" letterSpacing="-0.2" style={{ fontWeight: 460, fontStretch: '88%' }}>
+              Factory
+              <tspan fill="#f05a28" style={{ fontWeight: 700 }}>
+                x
+              </tspan>
             </text>
-            <text x={C} y={C + 24} textAnchor="middle" fill="#a9b3bc" fontSize="9.5" fontFamily="IBM Plex Mono, monospace" letterSpacing="0.6">
+            <text x={C} y={C + 32} textAnchor="middle" fill="#526170" fontSize="9.5" fontFamily="IBM Plex Mono, monospace" letterSpacing="0.6">
               SHARED RECORDS
             </text>
-            <text x={C} y={C + 38} textAnchor="middle" fill="#a9b3bc" fontSize="9.5" fontFamily="IBM Plex Mono, monospace" letterSpacing="0.6">
+            <text x={C} y={C + 46} textAnchor="middle" fill="#526170" fontSize="9.5" fontFamily="IBM Plex Mono, monospace" letterSpacing="0.6">
               WORKFLOWS · APPROVALS
             </text>
 
-            {/* Node halos */}
+            {/* Department nodes — the active department (people lead) is orange */}
             {lifecycle.map((s, i) => {
               const p = polar(i);
               const on = i === active;
               return (
                 <g key={s.id}>
-                  {on && !reduced && <circle cx={p.x} cy={p.y} r={NODE_R} fill="none" stroke="#f2581b" strokeWidth="1.5" className="pulse-ring" />}
-                  <circle cx={p.x} cy={p.y} r={NODE_R} fill={on ? '#f2581b' : '#15212c'} stroke={on ? '#f2581b' : 'rgba(255,255,255,0.28)'} strokeWidth="1.2" />
+                  {on && <circle cx={p.x} cy={p.y} r={NODE_R + 7} fill="none" stroke="#f05a28" strokeOpacity="0.35" strokeWidth="1" />}
+                  {on && !reduced && <circle cx={p.x} cy={p.y} r={NODE_R} fill="none" stroke="#f05a28" strokeWidth="1.5" className="pulse-ring" />}
+                  <circle
+                    cx={p.x}
+                    cy={p.y}
+                    r={NODE_R}
+                    fill={on ? '#cf4a1e' : '#ffffff'}
+                    stroke={on ? '#cf4a1e' : '#c7d0d8'}
+                    strokeWidth="1.2"
+                    filter={`url(#${baseId}-lift)`}
+                  />
                   <text
                     x={p.x}
-                    y={p.y + 4}
+                    y={p.y}
+                    dy="0.36em"
                     textAnchor="middle"
-                    fontSize="12"
+                    fontSize="13"
+                    className="max-sm:text-[18px]"
                     fontFamily="IBM Plex Mono, monospace"
                     fontWeight="500"
-                    fill={on ? '#070b0f' : '#ffffff'}
+                    fill={on ? '#ffffff' : '#24313d'}
                     letterSpacing="1"
                   >
                     {s.code}
@@ -230,8 +256,10 @@ export function FactoryOS({ autoplay = true, headingLevel = 'h3' }: FactoryOSPro
                   <span
                     aria-hidden="true"
                     className={cn(
-                      'pointer-events-none absolute left-1/2 top-[calc(100%+0.15rem)] -translate-x-1/2 whitespace-nowrap rounded-[2px] bg-ink-900/90 px-1.5 py-0.5 text-[clamp(0.66rem,1.4vw,0.88rem)] font-semibold transition-colors',
-                      on ? 'text-white' : 'text-steel-300 group-hover:text-white',
+                      'pointer-events-none absolute left-1/2 top-[calc(100%+0.15rem)] -translate-x-1/2 whitespace-nowrap rounded-[3px] px-1.5 py-0.5 text-[clamp(0.68rem,1.4vw,0.88rem)] font-semibold leading-tight ring-1 ring-inset transition-colors',
+                      on
+                        ? 'bg-ink-950 text-white ring-ink-950'
+                        : 'bg-white text-ink-800 shadow-hair ring-line group-hover:text-ink-950 group-hover:ring-line-strong',
                     )}
                   >
                     {s.name}
@@ -241,105 +269,121 @@ export function FactoryOS({ autoplay = true, headingLevel = 'h3' }: FactoryOSPro
             })}
           </div>
         </div>
+
+        {/* Legend — colour is never the only cue: shape and position carry the same meaning */}
+        <div aria-hidden="true" className="label-mono mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-steel-500">
+          <span className="inline-flex items-center gap-2">
+            <span className="size-2.5 rounded-full bg-signal-600 ring-[3px] ring-signal/20" />
+            Department in focus · people lead
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span className="relative h-px w-6 bg-blue">
+              <span className="absolute left-1/2 top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white bg-blue" />
+            </span>
+            Information flow · agents deliver
+          </span>
+        </div>
       </div>
 
       {/* Detail panel */}
       <div className="lg:col-span-5">
-        <div
-          id={`${baseId}-panel`}
-          role="tabpanel"
-          aria-labelledby={`${baseId}-tab-${stage.id}`}
-          aria-live="polite"
-          className="relative"
-        >
-          <div key={stage.id} className="page-enter">
-            <p className="eyebrow flex items-center gap-3 text-steel-400">
-              <span className="text-signal">{String(active + 1).padStart(2, '0')} / 08</span>
-              <span className="h-px w-8 bg-white/20" aria-hidden="true" />
-              <span>{stage.role}</span>
-            </p>
-            <Heading className="heading-lg mt-4 text-white">{stage.name}</Heading>
-            <p className="mt-4 text-[1.02rem] leading-relaxed text-steel-200">{stage.summary}</p>
+        <div className="overflow-hidden rounded-[10px] border border-line bg-white shadow-card">
+          <div
+            id={`${baseId}-panel`}
+            role="tabpanel"
+            aria-labelledby={`${baseId}-tab-${stage.id}`}
+            aria-live="polite"
+            className="relative p-6 sm:p-8"
+          >
+            <div key={stage.id} className="page-enter">
+              <p className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-2 text-steel-600">
+                <span className="text-signal-700">{String(active + 1).padStart(2, '0')} / 08</span>
+                <span className="h-px w-8 bg-signal/60" aria-hidden="true" />
+                <span>{stage.role}</span>
+              </p>
+              <Heading className="heading-lg mt-4 text-ink-950">{stage.name}</Heading>
+              <p className="mt-4 text-[1.02rem] leading-relaxed text-ink-700">{stage.summary}</p>
 
-            <div className="mt-7 grid gap-6 sm:grid-cols-2">
-              <div>
-                <p className="label-mono mb-2.5 flex items-center gap-1.5 text-steel-400">
-                  <ArrowDownLeft className="size-3.5 text-flux" aria-hidden="true" /> Receives
-                </p>
-                <ul className="space-y-1.5 text-sm text-steel-200">
-                  {stage.receives.map((r) => (
-                    <li key={r}>{r}</li>
+              <div className="mt-7 grid gap-px overflow-hidden rounded-[6px] border border-line bg-line sm:grid-cols-2">
+                <div className="bg-ivory p-4">
+                  <p className="label-mono mb-2.5 flex items-center gap-1.5 text-steel-500">
+                    <ArrowDownLeft className="size-3.5 text-blue" aria-hidden="true" /> Receives
+                  </p>
+                  <ul className="space-y-1.5 text-sm leading-snug text-ink-800">
+                    {stage.receives.map((r) => (
+                      <li key={r}>{r}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="bg-ivory p-4">
+                  <p className="label-mono mb-2.5 flex items-center gap-1.5 text-steel-500">
+                    <ArrowUpRight className="size-3.5 text-blue" aria-hidden="true" /> Hands off
+                  </p>
+                  <ul className="space-y-1.5 text-sm leading-snug text-ink-800">
+                    {stage.handsOff.map((r) => (
+                      <li key={r}>{r}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div className="mt-7">
+                <p className="label-mono mb-2.5 text-steel-500">Connected processes</p>
+                <ul className="flex flex-wrap gap-1.5">
+                  {stage.processes.map((p) => (
+                    <li key={p} className="rounded-[3px] border border-line bg-white px-2 py-1 text-[0.8rem] text-ink-800">
+                      {p}
+                    </li>
                   ))}
                 </ul>
               </div>
-              <div>
-                <p className="label-mono mb-2.5 flex items-center gap-1.5 text-steel-400">
-                  <ArrowUpRight className="size-3.5 text-signal" aria-hidden="true" /> Hands off
-                </p>
-                <ul className="space-y-1.5 text-sm text-steel-200">
-                  {stage.handsOff.map((r) => (
-                    <li key={r}>{r}</li>
+
+              <div className="mt-7 border-t border-line pt-6">
+                <p className="label-mono mb-2.5 text-steel-500">Business benefit</p>
+                <ul className="space-y-1.5">
+                  {stage.benefits.map((b) => (
+                    <li key={b} className="flex gap-2.5 text-[0.95rem] text-ink-900">
+                      <span className="mt-2.5 h-px w-3 shrink-0 bg-signal" aria-hidden="true" />
+                      {b}
+                    </li>
                   ))}
                 </ul>
               </div>
-            </div>
 
-            <div className="mt-7">
-              <p className="label-mono mb-2.5 text-steel-400">Connected processes</p>
-              <ul className="flex flex-wrap gap-1.5">
-                {stage.processes.map((p) => (
-                  <li key={p} className="rounded-[2px] border border-white/12 px-2 py-1 text-[0.8rem] text-steel-100">
-                    {p}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="mt-7 border-t border-white/10 pt-6">
-              <p className="label-mono mb-2.5 text-steel-400">Business benefit</p>
-              <ul className="space-y-1.5">
-                {stage.benefits.map((b) => (
-                  <li key={b} className="flex gap-2.5 text-[0.95rem] text-white">
-                    <span className="mt-2.5 h-px w-3 shrink-0 bg-signal" aria-hidden="true" />
-                    {b}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2">
-              {stage.modules.map((slug) => {
-                const m = moduleBySlug(slug);
-                if (!m) return null;
-                return (
-                  <Link key={slug} to={`/modules/${slug}`} className="link-arrow text-sm text-white">
-                    <span className="font-mono text-xs text-signal">{m.number}</span> {m.name} <ArrowRight className="size-3.5" aria-hidden="true" />
-                  </Link>
-                );
-              })}
+              <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2">
+                {stage.modules.map((slug) => {
+                  const m = moduleBySlug(slug);
+                  if (!m) return null;
+                  return (
+                    <Link key={slug} to={`/modules/${slug}`} className="link-arrow text-sm text-ink-950">
+                      <span className="font-mono text-xs text-signal-700">{m.number}</span> {m.name} <ArrowRight className="size-3.5" aria-hidden="true" />
+                    </Link>
+                  );
+                })}
+              </div>
             </div>
           </div>
-        </div>
 
-        <div className="mt-9 flex items-center gap-3 border-t border-white/10 pt-5">
-          <button type="button" onClick={() => select(prev)} className="label-mono rounded-sm px-2 py-1.5 text-steel-300 hover:text-white">
-            ← {lifecycle[prev].name}
-          </button>
-          <span className="h-3 w-px bg-white/15" aria-hidden="true" />
-          <button type="button" onClick={() => select(next)} className="label-mono rounded-sm px-2 py-1.5 text-steel-300 hover:text-white">
-            {lifecycle[next].name} →
-          </button>
-          {!reduced && (
-            <button
-              type="button"
-              onClick={() => setPlaying((v) => !v)}
-              className="ml-auto inline-flex items-center gap-2 rounded-sm px-2 py-1.5 text-steel-300 hover:text-white"
-              aria-label={playing ? 'Pause the department tour' : 'Play the department tour'}
-            >
-              {playing ? <Pause className="size-3.5" aria-hidden="true" /> : <Play className="size-3.5" aria-hidden="true" />}
-              <span className="label-mono">{playing ? 'Pause tour' : 'Play tour'}</span>
+          <div className="flex items-center gap-2 border-t border-line bg-ivory px-3 py-2.5 sm:px-5">
+            <button type="button" onClick={() => select(prev)} className="label-mono rounded-sm px-2 py-1.5 text-steel-600 transition-colors hover:text-ink-950">
+              ← {lifecycle[prev].name}
             </button>
-          )}
+            <span className="h-3 w-px bg-line-strong" aria-hidden="true" />
+            <button type="button" onClick={() => select(next)} className="label-mono rounded-sm px-2 py-1.5 text-steel-600 transition-colors hover:text-ink-950">
+              {lifecycle[next].name} →
+            </button>
+            {!reduced && (
+              <button
+                type="button"
+                onClick={() => setPlaying((v) => !v)}
+                className="ml-auto inline-flex items-center gap-2 rounded-sm px-2 py-1.5 text-steel-600 transition-colors hover:text-ink-950"
+                aria-label={playing ? 'Pause the department tour' : 'Play the department tour'}
+              >
+                {playing ? <Pause className="size-3.5" aria-hidden="true" /> : <Play className="size-3.5" aria-hidden="true" />}
+                <span className="label-mono">{playing ? 'Pause tour' : 'Play tour'}</span>
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </div>

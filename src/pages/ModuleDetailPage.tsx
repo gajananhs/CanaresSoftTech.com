@@ -12,6 +12,7 @@ import { lifecycle } from '../content/lifecycle';
 import { automations } from '../content/automations';
 import { automationKinds } from '../content/automationKinds';
 import NotFoundPage from './NotFoundPage';
+import { cn } from '../lib/cn';
 
 export default function ModuleDetailPage() {
   const { slug = '' } = useParams();
@@ -36,7 +37,7 @@ export default function ModuleDetailPage() {
         actions={
           <>
             <ButtonLink to="/contact">Book a demo</ButtonLink>
-            <ButtonLink to="/modules" variant="outline-light" arrow={false}>
+            <ButtonLink to="/modules" variant="secondary" arrow={false}>
               All modules
             </ButtonLink>
           </>
@@ -46,17 +47,17 @@ export default function ModuleDetailPage() {
             <AppFrame title={m.screen.title} active={m.slug}>
               <ModuleScreenView screen={m.screen} />
             </AppFrame>
-            <PreviewNote className="mt-4" tone="light" />
+            <PreviewNote className="mt-4" />
           </div>
         }
       />
 
       {/* Overview + features */}
-      <section className="bg-paper py-24 sm:py-28" aria-labelledby="features-heading">
+      <section className="bg-white py-24 sm:py-28" aria-labelledby="features-heading">
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
-              <span className="flex size-14 items-center justify-center rounded-full bg-ink-900 text-signal">
+              <span className="flex size-14 items-center justify-center rounded-[10px] border border-line bg-ivory text-signal-700">
                 <Icon className="size-6" aria-hidden="true" strokeWidth={1.6} />
               </span>
               <h2 id="features-heading" className="heading-lg mt-6 text-ink-950" data-reveal>
@@ -69,9 +70,9 @@ export default function ModuleDetailPage() {
           </div>
           <div className="lg:col-span-8">
             <p className="label-mono mb-6 text-steel-500">Capabilities</p>
-            <ol className="grid gap-px overflow-hidden rounded-[3px] bg-ink-900/10 sm:grid-cols-2">
+            <ol className="grid gap-px overflow-hidden rounded-[8px] border border-line bg-line sm:grid-cols-2">
               {m.features.map((f, i) => (
-                <li key={f.name} className="bg-paper p-6 sm:p-7" data-reveal>
+                <li key={f.name} className="bg-white p-6 sm:p-7 sm:last:odd:col-span-2" data-reveal>
                   <span className="font-mono text-xs text-signal-700">
                     {m.number}.{String(i + 1).padStart(2, '0')}
                   </span>
@@ -85,54 +86,67 @@ export default function ModuleDetailPage() {
       </section>
 
       {/* Benefits + automation */}
-      <section className="surface-dark py-24 sm:py-28" aria-labelledby="benefits-heading">
+      <section className="border-t border-line bg-ivory py-24 sm:py-28" aria-labelledby="benefits-heading">
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <p className="eyebrow text-signal">Operational benefits</p>
-            <h2 id="benefits-heading" className="heading-xl mt-6 text-white" data-reveal>
+            <p className="eyebrow flex items-center gap-3 text-signal-700">
+              <span aria-hidden="true" className="h-px w-8 bg-signal" />
+              Operational benefits
+            </p>
+            <h2 id="benefits-heading" className="heading-xl mt-6 text-ink-950" data-reveal>
               What changes for your team.
             </h2>
-            <ul className="mt-10 space-y-6">
+            <ul className="mt-12 border-b border-line">
               {m.benefits.map((b, i) => (
-                <li key={b} className="flex gap-5 border-t border-white/10 pt-6" data-reveal>
-                  <span className="font-mono text-sm text-signal">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="text-lg leading-snug text-white">{b}</span>
+                <li key={b} className="grid grid-cols-[3.25rem_1fr] items-baseline gap-4 border-t border-line py-6 sm:grid-cols-[4.5rem_1fr]" data-reveal>
+                  <span className="text-[1.75rem] font-semibold leading-none tracking-[-0.03em] text-signal tabular sm:text-[2.25rem]" style={{ fontStretch: '88%' }}>
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span className="text-lg leading-snug text-ink-900">{b}</span>
                 </li>
               ))}
             </ul>
           </div>
           <div className="lg:col-span-5 lg:col-start-8">
             {m.automations.length > 0 ? (
-              <div data-reveal>
-                <p className="label-mono mb-5 text-steel-400">Automation in this module</p>
-                <ul className="space-y-4">
+              <div className="overflow-hidden rounded-[8px] border border-line bg-white shadow-card" data-reveal>
+                <p className="label-mono border-b border-line bg-white px-6 py-4 text-steel-500">Automation in this module</p>
+                <ul className="divide-y divide-line">
                   {m.automations.map((a) => (
-                    <li key={a.label} className="rounded-[3px] bg-ink-800 p-5 ring-1 ring-white/10">
-                      <KindTag kind={a.kind} tone="dark" long />
-                      <p className="mt-3 font-semibold text-white">{a.label}</p>
-                      <p className="mt-1 text-sm leading-relaxed text-steel-300">{automationKinds[a.kind].description}</p>
+                    <li key={a.label} className="relative px-6 py-5">
+                      <span
+                        aria-hidden="true"
+                        className={cn('absolute inset-y-5 left-0 w-[3px] rounded-r-full', automationKinds[a.kind].side === 'human' ? 'bg-signal' : 'bg-blue')}
+                      />
+                      <KindTag kind={a.kind} long />
+                      <p className="mt-3 font-semibold text-ink-950">{a.label}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-steel-600">{automationKinds[a.kind].description}</p>
                     </li>
                   ))}
                 </ul>
               </div>
             ) : (
-              <div className="rounded-[3px] bg-ink-800 p-6 ring-1 ring-white/10" data-reveal>
-                <p className="label-mono text-steel-400">Part of the connected platform</p>
-                <p className="mt-3 text-steel-200">
-                  {m.name} shares records with the rest of CANARES ERP, so the information it holds is available wherever it is needed.
+              <div className="rounded-[8px] border border-line bg-white p-6 shadow-card" data-reveal>
+                <p className="label-mono text-steel-500">Part of the connected platform</p>
+                <p className="mt-3 text-ink-700">
+                  {m.name} shares records with the rest of CANARES Factoryx, so the information it holds is available wherever it is needed.
                 </p>
               </div>
             )}
             {stages.length > 0 && (
               <div className="mt-10" data-reveal>
-                <p className="label-mono mb-4 text-steel-400">Where it sits in the lifecycle</p>
+                <p className="label-mono mb-4 text-steel-500">Where it sits in the lifecycle</p>
                 <ol className="flex flex-wrap gap-1.5">
                   {lifecycle.map((s) => {
                     const on = stages.some((x) => x.id === s.id);
                     return (
                       <li
                         key={s.id}
-                        className={on ? 'rounded-[2px] bg-signal px-2 py-1 font-mono text-[0.7rem] text-ink-950' : 'rounded-[2px] px-2 py-1 font-mono text-[0.7rem] text-steel-500 ring-1 ring-white/10'}
+                        className={
+                          on
+                            ? 'rounded-[3px] bg-signal-600 px-2 py-1 font-mono text-[0.7rem] text-white'
+                            : 'rounded-[3px] bg-white px-2 py-1 font-mono text-[0.7rem] text-steel-500 ring-1 ring-inset ring-line'
+                        }
                       >
                         {s.code} <span className="sr-only">{s.name}{on ? ' (this module)' : ''}</span>
                       </li>
@@ -147,7 +161,7 @@ export default function ModuleDetailPage() {
 
       {/* Workflows involving this module */}
       {flows.length > 0 && (
-        <section className="bg-white py-24 sm:py-28" aria-labelledby="flows-heading">
+        <section className="border-t border-line bg-white py-24 sm:py-28" aria-labelledby="flows-heading">
           <div className="container-x">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <h2 id="flows-heading" className="heading-lg max-w-2xl text-ink-950" data-reveal>
@@ -157,9 +171,9 @@ export default function ModuleDetailPage() {
                 All automation workflows <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             </div>
-            <ul className="mt-12 grid gap-px overflow-hidden rounded-[3px] bg-ink-900/10 md:grid-cols-2">
+            <ul className="mt-12 grid gap-px overflow-hidden rounded-[8px] border border-line bg-line md:grid-cols-2">
               {flows.map((f) => (
-                <li key={f.id} className="bg-white p-7" data-reveal>
+                <li key={f.id} className="bg-white p-7 md:last:odd:col-span-2" data-reveal>
                   <div className="flex flex-wrap gap-1.5">
                     {f.kinds.map((k) => (
                       <KindTag key={k} kind={k} />
@@ -167,7 +181,7 @@ export default function ModuleDetailPage() {
                   </div>
                   <h3 className="mt-4 text-xl font-semibold tracking-tight text-ink-950">{f.title}</h3>
                   <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-700">{f.withCanares}</p>
-                  <p className="mt-4 font-mono text-[0.7rem] text-steel-500">
+                  <p className="mt-5 border-t border-line pt-4 font-mono text-[0.7rem] leading-relaxed text-steel-500">
                     {f.steps.map((s) => s.label).join(' → ')}
                   </p>
                 </li>
@@ -178,7 +192,7 @@ export default function ModuleDetailPage() {
       )}
 
       {/* Related modules */}
-      <section className="bg-paper py-24 sm:py-28" aria-labelledby="related-heading">
+      <section className="border-t border-line bg-ivory py-24 sm:py-28" aria-labelledby="related-heading">
         <div className="container-x">
           <h2 id="related-heading" className="heading-lg text-ink-950" data-reveal>
             Works closely with
@@ -190,7 +204,7 @@ export default function ModuleDetailPage() {
               const RIcon = r.icon;
               return (
                 <li key={slug} data-reveal>
-                  <Link to={`/modules/${slug}`} className="group flex h-full flex-col rounded-[3px] bg-white p-6 ring-1 ring-ink-900/10 transition-all hover:ring-ink-900/40">
+                  <Link to={`/modules/${slug}`} className="group flex h-full flex-col rounded-[8px] border border-line bg-white p-6 shadow-card transition-colors hover:border-ink-900">
                     <span className="flex items-center justify-between">
                       <RIcon className="size-5 text-signal-700" aria-hidden="true" strokeWidth={1.7} />
                       <ArrowUpRight className="size-4 text-steel-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink-950" aria-hidden="true" />
@@ -204,7 +218,7 @@ export default function ModuleDetailPage() {
             })}
           </ul>
 
-          <nav aria-label="Module navigation" className="mt-16 grid gap-4 border-t border-ink-900/15 pt-8 sm:grid-cols-2">
+          <nav aria-label="Module navigation" className="mt-16 grid gap-4 border-t border-line-strong pt-8 sm:grid-cols-2">
             <Link to={`/modules/${prev.slug}`} className="group flex items-center gap-4">
               <ArrowLeft className="size-5 text-steel-400 transition-transform group-hover:-translate-x-1 group-hover:text-ink-950" aria-hidden="true" />
               <span>

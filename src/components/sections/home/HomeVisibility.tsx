@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Gauge, CalendarCheck2, Users, FileBarChart } from 'lucide-react';
 import { SectionHeader } from '../../ui/SectionHeader';
 import { AppFrame } from '../../previews/AppFrame';
@@ -50,7 +50,23 @@ const views = [
 export function HomeVisibility() {
   const [active, setActive] = useState(0);
   const frameRef = useRef<HTMLDivElement>(null);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const view = views[active];
+
+  /** Arrow keys, Home and End move between the view tabs (in addition to Tab + Enter/Space). */
+  const onTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
+    const n = views.length;
+    let next: number | null = null;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = (i + 1) % n;
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = (i - 1 + n) % n;
+    if (e.key === 'Home') next = 0;
+    if (e.key === 'End') next = n - 1;
+    if (next !== null) {
+      e.preventDefault();
+      setActive(next);
+      tabRefs.current[next]?.focus();
+    }
+  };
 
   useEffect(() => {
     const el = frameRef.current;
@@ -64,7 +80,7 @@ export function HomeVisibility() {
   }, []);
 
   return (
-    <section className="bg-paper-2 py-24 sm:py-32 lg:py-40" aria-labelledby="visibility-heading">
+    <section className="relative border-t border-line bg-mist py-24 sm:py-32 lg:py-40" aria-labelledby="visibility-heading">
       <div className="container-x">
         <SectionHeader
           index="06"
@@ -75,31 +91,43 @@ export function HomeVisibility() {
 
         <div className="mt-16 grid gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-4">
-            <div role="tablist" aria-label="Visibility views" aria-orientation="vertical" className="space-y-2">
+            <div role="tablist" aria-label="Visibility views" aria-orientation="vertical" className="space-y-1.5">
               {views.map((v, i) => {
                 const Icon = v.icon;
                 const on = i === active;
                 return (
                   <button
                     key={v.id}
+                    ref={(el) => {
+                      tabRefs.current[i] = el;
+                    }}
                     role="tab"
                     type="button"
                     id={`vis-tab-${v.id}`}
                     aria-selected={on}
                     aria-controls="vis-panel"
                     onClick={() => setActive(i)}
+                    onKeyDown={(e) => onTabKeyDown(e, i)}
                     className={cn(
-                      'w-full rounded-[3px] p-5 text-left transition-all duration-300',
-                      on ? 'bg-white shadow-[0_12px_30px_-18px_rgba(12,19,26,0.35)] ring-1 ring-ink-900/10' : 'hover:bg-white/50',
+                      'group relative w-full rounded-[8px] border p-5 text-left transition-[background-color,border-color,box-shadow] duration-300',
+                      on ? 'border-line bg-white shadow-card' : 'border-transparent hover:border-line hover:bg-ivory',
                     )}
                   >
+                    {on && <span aria-hidden="true" className="absolute -left-px bottom-5 top-5 w-[3px] rounded-r-full bg-signal" />}
                     <span className="flex items-center gap-3">
-                      <Icon className={cn('size-5', on ? 'text-signal-700' : 'text-steel-400')} aria-hidden="true" strokeWidth={1.7} />
-                      <span className={cn('font-semibold', on ? 'text-ink-950' : 'text-ink-700')}>{v.name}</span>
+                      <span
+                        className={cn(
+                          'flex size-9 shrink-0 items-center justify-center rounded-[6px] border transition-colors',
+                          on ? 'border-signal/30 bg-signal-soft text-signal-700' : 'border-line bg-white text-steel-500 group-hover:text-ink-800',
+                        )}
+                      >
+                        <Icon className="size-[1.1rem]" aria-hidden="true" strokeWidth={1.7} />
+                      </span>
+                      <span className={cn('font-semibold', on ? 'text-ink-950' : 'text-ink-700 group-hover:text-ink-950')}>{v.name}</span>
                     </span>
                     <span className={cn('grid transition-[grid-template-rows] duration-500', on ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]')}>
                       <span className="overflow-hidden">
-                        <span className="label-mono mt-3 block text-steel-500">{v.who}</span>
+                        <span className="label-mono mt-4 block text-steel-500">{v.who}</span>
                         <span className="mt-2 block text-[0.95rem] leading-relaxed text-ink-700">{v.text}</span>
                       </span>
                     </span>

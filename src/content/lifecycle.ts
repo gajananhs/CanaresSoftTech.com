@@ -1,6 +1,6 @@
 /**
  * The manufacturing lifecycle used by the Factory OS visualisation.
- * Each stage maps to real CANARES ERP modules.
+ * Each stage maps to real CANARES Factoryx modules.
  */
 export interface LifecycleStage {
   id: string;

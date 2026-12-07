@@ -4,48 +4,78 @@
 @import '@fontsource/ibm-plex-mono/latin-500.css';
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   CANARES ERP — design tokens
-   Graphite ink + warm drafting paper, with a single "signal" accent taken from
-   industrial safety marking. A cool "flux" tone is reserved for data/information flow.
+   CANARES Factoryx — design tokens (light enterprise theme)
+   Bright, layered light surfaces with charcoal typography. Two accents carry meaning:
+   CANARES orange marks people, decisions and primary actions ("Human mind leads");
+   industrial blue marks agents, automation and information flow ("Agents deliver").
    ───────────────────────────────────────────────────────────────────────────── */
 @theme {
   --font-sans: 'Archivo Variable', 'Archivo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
-  --color-ink-950: #070b0f;
-  --color-ink-900: #0c131a;
-  --color-ink-850: #101922;
-  --color-ink-800: #15212c;
-  --color-ink-750: #1b2935;
-  --color-ink-700: #223241;
-  --color-ink-600: #324556;
+  /* Charcoal — headings, body text, rules and occasional contrast elements. */
+  --color-ink-950: #101820;
+  --color-ink-900: #17212b;
+  --color-ink-850: #1d2834;
+  --color-ink-800: #24313d;
+  --color-ink-750: #2c3a47;
+  --color-ink-700: #364552;
+  --color-ink-600: #45535f;
 
-  --color-steel-500: #5f6e7b;
-  --color-steel-400: #84919c;
-  --color-steel-300: #a9b3bc;
-  --color-steel-200: #ccd3d9;
-  --color-steel-100: #e4e8eb;
+  /* Slate — secondary text and interface greys. 600/500 are AA for text on every surface. */
+  --color-steel-600: #526170;
+  --color-steel-500: #5b6874;
+  --color-steel-400: #8995a0;
+  --color-steel-300: #b3bdc6;
+  --color-steel-200: #d3dae0;
+  --color-steel-100: #e6ebef;
 
-  --color-paper: #f4f2ed;
-  --color-paper-2: #ebe8e1;
-  --color-paper-3: #ddd9cf;
+  /* Light surfaces, from page canvas to the deepest tint. */
+  --color-canvas: #fafbfc;
+  --color-ivory: #f5f7f8;
+  --color-mist: #eef2f5;
+  --color-haze: #e8eff4;
+  --color-line: #dfe5ea;
+  --color-line-strong: #c7d0d8;
 
-  --color-signal: #f2581b;
-  --color-signal-400: #ff7a45;
-  --color-signal-600: #d64a10;
-  --color-signal-700: #a83a0c;
+  /* Legacy aliases kept so older class names resolve to the light palette. */
+  --color-paper: #f5f7f8;
+  --color-paper-2: #eef2f5;
+  --color-paper-3: #e8eff4;
 
-  --color-flux: #7cc6d6;
-  --color-flux-600: #2f7f91;
+  /* CANARES orange — brand, people and primary action.
+     signal: graphics & large type · 600: button fills (white text AA) · 700: small text (AA). */
+  --color-signal: #f05a28;
+  --color-signal-400: #f47a4e;
+  --color-signal-600: #cf4a1e;
+  --color-signal-700: #b83c15;
+  --color-signal-soft: #fdece5;
 
-  --color-ok: #2f9e7e;
-  --color-ok-soft: #d7efe7;
-  --color-warn: #d99a06;
-  --color-warn-soft: #f8ecc9;
-  --color-alert: #d9473f;
-  --color-alert-soft: #f8dcd9;
-  --color-info: #3f7fb5;
-  --color-info-soft: #dce9f4;
+  /* Industrial blue — agents, automation and data flow. */
+  --color-blue: #356b91;
+  --color-blue-400: #6f9bbd;
+  --color-blue-600: #2f6185;
+  --color-blue-700: #264f6d;
+  --color-blue-soft: #e4eef5;
+  --color-flux: #6f9bbd;
+  --color-flux-600: #356b91;
+
+  /* Operational status. */
+  --color-ok: #23866a;
+  --color-ok-700: #1c6e57;
+  --color-ok-soft: #dff1ea;
+  --color-warn: #c58a12;
+  --color-warn-soft: #fbf0d9;
+  --color-alert: #c8413a;
+  --color-alert-soft: #fbe5e3;
+  --color-info: #356b91;
+  --color-info-soft: #e4eef5;
+
+  /* Restrained elevation. */
+  --shadow-hair: 0 0 0 1px rgb(23 33 43 / 0.07);
+  --shadow-card: 0 1px 2px rgb(23 33 43 / 0.04), 0 12px 32px -20px rgb(23 33 43 / 0.2);
+  --shadow-float: 0 1px 3px rgb(23 33 43 / 0.05), 0 48px 90px -42px rgb(23 33 43 / 0.34);
+  --shadow-pop: 0 14px 36px -14px rgb(23 33 43 / 0.24);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
@@ -62,17 +92,17 @@
     scroll-padding-top: 6rem;
   }
   body {
-    @apply bg-paper font-sans text-ink-900 antialiased;
+    @apply bg-canvas font-sans text-ink-900 antialiased;
     font-size: 1.0625rem;
     line-height: 1.6;
     font-feature-settings: 'ss01' on, 'tnum' off;
   }
   ::selection {
-    background: var(--color-signal);
+    background: #fbd2c1;
     color: var(--color-ink-950);
   }
   :focus-visible {
-    outline: 2px solid var(--color-signal);
+    outline: 2px solid var(--color-signal-600);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -169,9 +199,10 @@
     font-size: 0.9375rem;
     letter-spacing: 0.005em;
     line-height: 1.1;
-    border-radius: 2px;
+    border-radius: 4px;
     transition:
       background-color 0.25s var(--ease-out-expo),
+      box-shadow 0.25s var(--ease-out-expo),
       color 0.25s var(--ease-out-expo),
       border-color 0.25s var(--ease-out-expo),
       transform 0.25s var(--ease-out-expo);
@@ -185,19 +216,24 @@
     transform: translateX(3px);
   }
   .btn-primary {
-    background: var(--color-signal);
-    color: var(--color-ink-950);
+    background: var(--color-signal-600);
+    color: #fff;
+    box-shadow: 0 1px 2px rgb(23 33 43 / 0.1), 0 6px 14px -8px rgb(23 33 43 / 0.28);
   }
   .btn-primary:hover {
-    background: var(--color-signal-400);
+    background: var(--color-signal-700);
   }
-  .btn-outline-light {
-    color: #fff;
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.32);
+  .btn-secondary,
+  .btn-outline-light,
+  .btn-outline-dark {
+    background: #fff;
+    color: var(--color-ink-900);
+    box-shadow: inset 0 0 0 1px var(--color-line-strong);
   }
-  .btn-outline-light:hover {
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.85);
-    background: rgb(255 255 255 / 0.04);
+  .btn-secondary:hover,
+  .btn-outline-light:hover,
+  .btn-outline-dark:hover {
+    box-shadow: inset 0 0 0 1px var(--color-ink-900);
   }
   .btn-dark {
     background: var(--color-ink-900);
@@ -206,12 +242,13 @@
   .btn-dark:hover {
     background: var(--color-ink-700);
   }
-  .btn-outline-dark {
+  .btn-ghost {
+    min-height: 2.5rem;
+    padding-inline: 0;
     color: var(--color-ink-900);
-    box-shadow: inset 0 0 0 1px rgb(12 19 26 / 0.3);
   }
-  .btn-outline-dark:hover {
-    box-shadow: inset 0 0 0 1px rgb(12 19 26 / 0.9);
+  .btn-ghost:hover {
+    color: var(--color-signal-700);
   }
   .btn-sm {
     min-height: 2.5rem;
@@ -238,34 +275,35 @@
   }
 
   /* Surfaces ----------------------------------------------------------------- */
-  .surface-dark {
-    background-color: var(--color-ink-900);
-    color: #fff;
-  }
-  .surface-ink {
-    background-color: var(--color-ink-950);
-    color: #fff;
-  }
-
-  /* Drafting grid — used sparingly, as a technical-drawing texture. */
+  /* Drafting grid — a faint technical-drawing texture for heroes and diagrams. */
   .grid-blueprint {
     background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+      linear-gradient(to right, rgb(23 33 43 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(23 33 43 / 0.05) 1px, transparent 1px);
     background-size: 64px 64px;
   }
   .grid-paper {
     background-image:
-      linear-gradient(to right, rgb(12 19 26 / 0.055) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(12 19 26 / 0.055) 1px, transparent 1px);
+      linear-gradient(to right, rgb(23 33 43 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(23 33 43 / 0.045) 1px, transparent 1px);
     background-size: 48px 48px;
   }
-
-  .hairline {
-    border-color: rgb(12 19 26 / 0.12);
+  .dot-grid {
+    background-image: radial-gradient(rgb(23 33 43 / 0.12) 1px, transparent 1px);
+    background-size: 22px 22px;
   }
+
+  .hairline,
   .hairline-light {
-    border-color: rgb(255 255 255 / 0.12);
+    border-color: var(--color-line);
+  }
+
+  /* A light panel: white, hairline border, restrained shadow. */
+  .panel {
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+    box-shadow: var(--shadow-card);
   }
 
   /* Status pill used in UI previews. */
@@ -290,19 +328,19 @@
   }
   .pill-ok {
     background: var(--color-ok-soft);
-    color: #1d6f57;
+    color: var(--color-ok-700);
   }
   .pill-warn {
     background: var(--color-warn-soft);
-    color: #8a5d00;
+    color: #845700;
   }
   .pill-alert {
     background: var(--color-alert-soft);
-    color: #a8302a;
+    color: #a3302a;
   }
   .pill-info {
     background: var(--color-info-soft);
-    color: #2a5f8c;
+    color: var(--color-blue-700);
   }
   .pill-neutral {
     background: var(--color-steel-100);
@@ -330,10 +368,11 @@
     left: 1rem;
     top: -4rem;
     z-index: 100;
-    background: var(--color-signal);
-    color: var(--color-ink-950);
+    background: var(--color-ink-900);
+    color: #fff;
     padding: 0.75rem 1rem;
     font-weight: 600;
+    border-radius: 4px;
     transition: top 0.2s;
   }
   .skip-link:focus {
@@ -353,8 +392,8 @@
     min-height: 3rem;
     padding: 0.75rem 0.9rem;
     background: #fff;
-    border: 1px solid rgb(12 19 26 / 0.18);
-    border-radius: 2px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 4px;
     font-size: 1rem;
     color: var(--color-ink-900);
     transition:
@@ -365,12 +404,12 @@
     color: var(--color-steel-400);
   }
   .field-input:hover {
-    border-color: rgb(12 19 26 / 0.35);
+    border-color: var(--color-steel-400);
   }
   .field-input:focus {
     outline: none;
     border-color: var(--color-ink-900);
-    box-shadow: 0 0 0 3px rgb(242 88 27 / 0.28);
+    box-shadow: 0 0 0 3px rgb(240 90 40 / 0.22);
   }
   .field-input[aria-invalid='true'] {
     border-color: var(--color-alert);

@@ -79,7 +79,7 @@ export default function TermsPage() {
       crumb="Terms"
       eyebrow="Website terms"
       title="Terms of use for this website."
-      lede="The conditions that apply when you browse this website and read about CANARES ERP."
+      lede="The conditions that apply when you browse this website and read about CANARES Factoryx."
       sections={sections}
     />
   );

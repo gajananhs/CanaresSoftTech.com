@@ -37,7 +37,7 @@ export const automations: Automation[] = [
     traditional:
       'Someone checks stock against orders, notices a shortage, writes an indent, walks it to an approver, prepares a purchase order and phones the supplier to confirm — often days after the requirement first appeared.',
     withCanares:
-      'Every hour, CANARES ERP checks requirements against available stock, raises indents for shortages and moves them into purchase approval. Approved orders go to the supplier, who confirms by link or WhatsApp.',
+      'Every hour, CANARES Factoryx checks requirements against available stock, raises indents for shortages and moves them into purchase approval. Approved orders go to the supplier, who confirms by link or WhatsApp.',
     value: 'Shortages turn into purchase action within the hour, and buyers spend their time on suppliers rather than paperwork.',
     steps: [
       { label: 'Purchase requirement', detail: 'Demand from open sales orders and work orders is collected.', actor: 'system', kind: 'scheduled' },

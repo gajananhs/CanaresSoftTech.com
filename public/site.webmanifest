@@ -1,14 +1,14 @@
 {
-  "name": "CANARES ERP",
-  "short_name": "CANARES ERP",
-  "description": "Manufacturing ERP and factory management platform.",
+  "name": "CANARES Factoryx",
+  "short_name": "CANARES Factoryx",
+  "description": "CANARES Factoryx — intelligent manufacturing platform. Human mind leads. Agents deliver.",
   "start_url": "/",
   "icons": [
     { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
   ],
-  "theme_color": "#0c131a",
-  "background_color": "#0c131a",
+  "theme_color": "#fafbfc",
+  "background_color": "#fafbfc",
   "display": "browser"
 }

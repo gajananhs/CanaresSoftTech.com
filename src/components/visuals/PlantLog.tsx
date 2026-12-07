@@ -12,7 +12,7 @@ interface LogEvent {
   module: string;
 }
 
-/** Illustrative sequence showing how CANARES ERP capabilities work through a plant day. */
+/** Illustrative sequence showing how CANARES Factoryx capabilities work through a plant day. */
 const events: LogEvent[] = [
   { time: '06:00', kind: 'scheduled', text: 'Daily production and business alerts sent to department heads', module: '01' },
   { time: '07:00', kind: 'scheduled', text: 'Packing slips generated for 5 orders ready to ship', module: '12' },
@@ -51,10 +51,10 @@ export function PlantLog({ className }: { className?: string }) {
   return (
     <div
       ref={ref}
-      className={cn('overflow-hidden rounded-[4px] bg-ink-850 ring-1 ring-white/12', 'shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)]', className)}
+      className={cn('overflow-hidden rounded-[10px] border border-line bg-white shadow-pop', className)}
     >
-      <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-        <p className="label-mono flex items-center gap-2 text-steel-200">
+      <div className="flex items-center justify-between border-b border-line bg-ivory px-4 py-3">
+        <p className="label-mono flex items-center gap-2 font-medium text-ink-800">
           <span className="relative flex size-2">
             <span className="absolute inset-0 rounded-full bg-ok blink-soft" />
           </span>
@@ -62,14 +62,14 @@ export function PlantLog({ className }: { className?: string }) {
         </p>
         <p className="label-mono text-steel-500">Illustrative</p>
       </div>
-      <ol className="divide-y divide-white/[0.06]" aria-label="Illustrative sequence of CANARES ERP activity during a plant day">
+      <ol className="divide-y divide-line" aria-label="Illustrative sequence of CANARES Factoryx activity during a plant day">
         {visible.map(({ idx, ev }, k) => (
-          <li key={idx} className={cn('flex items-start gap-3 px-4 py-3', k === 0 && !reduced && 'log-enter')}>
-            <span className="w-11 shrink-0 pt-0.5 font-mono text-[0.72rem] text-steel-400 tabular">{ev.time}</span>
+          <li key={idx} className={cn('flex items-start gap-3 bg-white px-4 py-3', k === 0 && !reduced && 'log-enter')}>
+            <span className="w-11 shrink-0 pt-0.5 font-mono text-[0.72rem] font-medium text-steel-500 tabular">{ev.time}</span>
             <span className="min-w-0 flex-1">
-              <span className="block text-[0.84rem] leading-snug text-steel-100">{ev.text}</span>
+              <span className="block text-[0.84rem] leading-snug text-ink-900">{ev.text}</span>
               <span className="mt-1.5 flex items-center gap-2">
-                <KindTag kind={ev.kind} tone="dark" />
+                <KindTag kind={ev.kind} />
                 <span className="font-mono text-[0.62rem] text-steel-500">Module {ev.module}</span>
               </span>
             </span>

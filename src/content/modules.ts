@@ -1,5 +1,5 @@
 /**
- * The 18 CANARES ERP modules.
+ * The 18 CANARES Factoryx modules.
  *
  * Source of truth: the capability list supplied by the CANARES product team (18 modules, 109 features),
  * supplemented by behaviour shown in the "Canares ERP App Demo" product walkthrough.
@@ -106,7 +106,7 @@ export const modules: ErpModule[] = [
     description:
       'Dashboards bring together the information every manager chases: what was produced, which orders are at risk of missing their date, and how each department reported its day. Leaders stop collecting status updates and start acting on them.',
     metaDescription:
-      'CANARES ERP Dashboards: CEO dashboard, on-time delivery board, daily production meeting view and daily department reports for factory-wide visibility.',
+      'CANARES Factoryx Dashboards: CEO dashboard, on-time delivery board, daily production meeting view and daily department reports for factory-wide visibility.',
     features: [
       { name: 'CEO dashboard', detail: 'A consolidated view of orders, production, procurement and dispatch for the managing director and leadership team.' },
       { name: 'On-time delivery board', detail: 'Every open order against its promised date, so slippage is visible while there is still time to recover.' },
@@ -146,9 +146,9 @@ export const modules: ErpModule[] = [
     icon: PenTool,
     tagline: 'Controlled drawings and BOMs that flow straight into production.',
     description:
-      'Many production errors begin in engineering: an outdated drawing, an unapproved BOM change, a product released before it is ready. CANARES ERP puts design requests, controlled items, BOMs and engineering changes under formal approval, then publishes released designs to production.',
+      'Many production errors begin in engineering: an outdated drawing, an unapproved BOM change, a product released before it is ready. CANARES Factoryx puts design requests, controlled items, BOMs and engineering changes under formal approval, then publishes released designs to production.',
     metaDescription:
-      'CANARES ERP Design & Engineering: design requests, controlled items and drawings, bill of materials, electronic approvals, ECR/ECN, NPD projects and publish to production.',
+      'CANARES Factoryx Design & Engineering: design requests, controlled items and drawings, bill of materials, electronic approvals, ECR/ECN, NPD projects and publish to production.',
     features: [
       { name: 'Design requests', detail: 'Capture requests for new or modified designs and track each one to completion.' },
       { name: 'Controlled items and drawings', detail: 'Items and drawings are revision-controlled, so the shop floor works from the current, approved version.' },
@@ -194,9 +194,9 @@ export const modules: ErpModule[] = [
     icon: CalendarClock,
     tagline: 'Turn open orders into material plans and work orders.',
     description:
-      'Planning connects what customers have ordered with what the factory must buy and build. CANARES ERP explodes BOMs against open demand, nets off stock and open requisitions, checks capacity and generates work orders for production approval.',
+      'Planning connects what customers have ordered with what the factory must buy and build. CANARES Factoryx explodes BOMs against open demand, nets off stock and open requisitions, checks capacity and generates work orders for production approval.',
     metaDescription:
-      'CANARES ERP Planning & MRP: item master and BOM, production routing, MRP execution, capacity planning, automatic work orders and production approval.',
+      'CANARES Factoryx Planning & MRP: item master and BOM, production routing, MRP execution, capacity planning, automatic work orders and production approval.',
     features: [
       { name: 'Item master and BOM', detail: 'One item master for finished goods, sub-assemblies, raw materials and trading items, with unit, HSN, GST, cost, price, lead time and reorder level.' },
       { name: 'Production routing', detail: 'Define the sequence of operations each product follows through the shop.' },
@@ -244,7 +244,7 @@ export const modules: ErpModule[] = [
     description:
       'Shop Floor tracks work orders as they move through each production stage, from material issue to completion. Batches stay traceable, assembly issues are recorded against the job, subcontracted work is tracked out and back, and stock is held store by store.',
     metaDescription:
-      'CANARES ERP Shop Floor: stage-wise production flow, batch tracking, assembly issue, job work and subcontracting, and store-wise stock.',
+      'CANARES Factoryx Shop Floor: stage-wise production flow, batch tracking, assembly issue, job work and subcontracting, and store-wise stock.',
     features: [
       { name: 'Stage-wise production flow', detail: 'Work orders move across defined stages on a production board, so progress is visible at a glance.' },
       { name: 'Batch tracking', detail: 'Production batches are tracked through the process for traceability.' },
@@ -288,7 +288,7 @@ export const modules: ErpModule[] = [
     description:
       'Quality Management places inspection wherever material changes hands: incoming, in-process and before dispatch. A failed inspection automatically raises a non-conformance report and routes the work into rework, while calibration and customer complaints are managed in the same system.',
     metaDescription:
-      'CANARES ERP Quality Management: quality control gates, automatic NCR generation, rework, incoming inspection with SPC, calibration, customer complaints and pre-dispatch inspection.',
+      'CANARES Factoryx Quality Management: quality control gates, automatic NCR generation, rework, incoming inspection with SPC, calibration, customer complaints and pre-dispatch inspection.',
     features: [
       { name: 'Quality control gates', detail: 'Inspection checkpoints in the production flow that work must pass before it moves on.' },
       { name: 'Automatic NCR generation', detail: 'A failed inspection raises a non-conformance report automatically, so no defect goes unrecorded.' },
@@ -337,7 +337,7 @@ export const modules: ErpModule[] = [
     description:
       'Inventory keeps a complete ledger of every receipt, issue, transfer and adjustment. Stock is reserved for open orders, minimum levels trigger alerts, and shortages can raise material indents automatically.',
     metaDescription:
-      'CANARES ERP Inventory Management: stock ledger, stock transfers, inventory reservations, minimum-stock alerts and automatic material indents.',
+      'CANARES Factoryx Inventory Management: stock ledger, stock transfers, inventory reservations, minimum-stock alerts and automatic material indents.',
     features: [
       { name: 'Stock ledger', detail: 'Every movement logged with date, location and reference document. Receipts, finished work orders and dispatches post their own entries.' },
       { name: 'Stock transfers', detail: 'Move stock between stores and locations with a record of each transfer.' },
@@ -383,7 +383,7 @@ export const modules: ErpModule[] = [
     description:
       'Purchase Management takes requirements through to receipt. An hourly automatic procurement run identifies shortages and initiates purchase workflows; approved orders go to suppliers, who confirm by link or WhatsApp; material arrives through GIN and GRN.',
     metaDescription:
-      'CANARES ERP Purchase Management: purchase requests and orders, PO import, hourly automatic procurement, supplier confirmation via links and WhatsApp, GIN and GRN.',
+      'CANARES Factoryx Purchase Management: purchase requests and orders, PO import, hourly automatic procurement, supplier confirmation via links and WhatsApp, GIN and GRN.',
     features: [
       { name: 'Purchase requests and orders', detail: 'Raise purchase requests, compare quotes and convert them into purchase orders with totals calculated.' },
       { name: 'Purchase order import', detail: 'Import purchase orders instead of re-keying them.' },
@@ -431,7 +431,7 @@ export const modules: ErpModule[] = [
     description:
       'Supplier Management maintains the approved supplier base and the evidence behind buying decisions: requests for quotation, side-by-side comparison, preferred suppliers and performance reports, with alerts when something needs attention.',
     metaDescription:
-      'CANARES ERP Supplier Management: supplier master, approvals, preferred suppliers, RFQ management, quotation comparison, supplier performance reports and alerts.',
+      'CANARES Factoryx Supplier Management: supplier master, approvals, preferred suppliers, RFQ management, quotation comparison, supplier performance reports and alerts.',
     features: [
       { name: 'Supplier master', detail: 'One record per supplier, with contacts, terms and status.' },
       { name: 'Supplier approvals', detail: 'New suppliers are approved before they can be used.' },
@@ -477,7 +477,7 @@ export const modules: ErpModule[] = [
     description:
       'For manufacturers who sell through dealers, Dealer Management keeps the network in order: approved dealers, credit limits checked at the point of order, dealer price lists, targets, and the reports that show how each dealer is performing.',
     metaDescription:
-      'CANARES ERP Dealer Management: dealer master, dealer approvals, credit-limit control, price lists, dealer targets, reports and alerts.',
+      'CANARES Factoryx Dealer Management: dealer master, dealer approvals, credit-limit control, price lists, dealer targets, reports and alerts.',
     features: [
       { name: 'Dealer master', detail: 'One record per dealer, with contacts and commercial terms.' },
       { name: 'Dealer approvals', detail: 'Dealers are approved before they can trade.' },
@@ -524,7 +524,7 @@ export const modules: ErpModule[] = [
     description:
       'CRM & Leads manages the path from enquiry to order. Leads arrive from sources including IndiaMART, are assigned automatically, and move through a pipeline with follow-up tasks and quotations until they are won or closed.',
     metaDescription:
-      'CANARES ERP CRM & Leads: customer management, lead pipeline, IndiaMART integration, automatic lead assignment, follow-up tasks and quotations.',
+      'CANARES Factoryx CRM & Leads: customer management, lead pipeline, IndiaMART integration, automatic lead assignment, follow-up tasks and quotations.',
     features: [
       { name: 'Customer management', detail: 'One customer record — GST number, contacts, addresses, credit terms — used across sales, billing and dispatch.' },
       { name: 'Lead pipeline', detail: 'Track leads from enquiry to won, lost or disqualified, with the source of each lead.' },
@@ -569,9 +569,9 @@ export const modules: ErpModule[] = [
     icon: FileText,
     tagline: 'The sales order at the centre of the factory.',
     description:
-      'The sales order is where a commercial commitment becomes operational work. CANARES ERP carries each order through defined stages, from confirmation to production and dispatch, and launches the documents each department needs — in INR or USD, with customer part numbers preserved.',
+      'The sales order is where a commercial commitment becomes operational work. CANARES Factoryx carries each order through defined stages, from confirmation to production and dispatch, and launches the documents each department needs — in INR or USD, with customer part numbers preserved.',
     metaDescription:
-      'CANARES ERP Orders & Sales: transfer orders, sales orders, proforma invoices, order status sheet, INR/USD support and customer part numbers.',
+      'CANARES Factoryx Orders & Sales: transfer orders, sales orders, proforma invoices, order status sheet, INR/USD support and customer part numbers.',
     features: [
       { name: 'Transfer orders', detail: 'Documented orders for moving goods between your own locations.' },
       { name: 'Sales orders', detail: 'Capture the customer PO, terms and delivery requirements, then move the order through its stages.' },
@@ -615,7 +615,7 @@ export const modules: ErpModule[] = [
     description:
       'Dispatch brings packing, documentation and authorisation together. Packing slips are generated automatically every day, delivery challans and dispatch permissions control what leaves the gate, stock can be diverted when priorities change, and customers receive dispatch emails.',
     metaDescription:
-      'CANARES ERP Dispatch Management: automatic daily packing slips, delivery challans, dispatch permissions, stock diversion and dispatch emails.',
+      'CANARES Factoryx Dispatch Management: automatic daily packing slips, delivery challans, dispatch permissions, stock diversion and dispatch emails.',
     features: [
       { name: 'Automatic packing slips', detail: 'Packing slips are generated every day for orders that are ready to ship.' },
       { name: 'Delivery challans', detail: 'Challans with vehicle, transporter and e-way bill details, tracked until the signed copy returns.' },
@@ -663,11 +663,11 @@ export const modules: ErpModule[] = [
     description:
       'Billing produces tax invoices with GST calculated, generates e-invoices with IRN and QR codes, tracks payments and keeps Tally in step through two-way synchronisation — so accounts no longer re-enter what sales and dispatch have already recorded.',
     metaDescription:
-      'CANARES ERP Billing, GST & Tally: tax invoices, GST e-invoicing with IRN and QR codes, two-way Tally synchronisation and payment tracking.',
+      'CANARES Factoryx Billing, GST & Tally: tax invoices, GST e-invoicing with IRN and QR codes, two-way Tally synchronisation and payment tracking.',
     features: [
       { name: 'Tax invoices', detail: 'Invoices with CGST and SGST, or IGST, worked out from the transaction.' },
       { name: 'GST e-invoicing with IRN and QR codes', detail: 'E-invoices carry the Invoice Reference Number and QR code.' },
-      { name: 'Two-way Tally synchronization', detail: 'Invoices and related records stay in step between CANARES ERP and Tally.' },
+      { name: 'Two-way Tally synchronization', detail: 'Invoices and related records stay in step between CANARES Factoryx and Tally.' },
       { name: 'Payment tracking', detail: 'Follow each invoice from issued to part paid to paid.' },
     ],
     benefits: [
@@ -705,7 +705,7 @@ export const modules: ErpModule[] = [
     description:
       'HR & Attendance gives the workforce its own application with single sign-on. Attendance is captured with GPS, roles are defined through job descriptions and KPIs, and leave, salary advances and payroll run through approvals.',
     metaDescription:
-      'CANARES ERP HR & Attendance: HR application with single sign-on, GPS attendance, job descriptions and KPIs, salary advance approvals, leave management and payroll.',
+      'CANARES Factoryx HR & Attendance: HR application with single sign-on, GPS attendance, job descriptions and KPIs, salary advance approvals, leave management and payroll.',
     features: [
       { name: 'HR application with single sign-on', detail: 'A dedicated HR application that employees reach with their existing login.' },
       { name: 'GPS attendance', detail: 'Attendance marked with location, for plant and field staff.' },
@@ -752,7 +752,7 @@ export const modules: ErpModule[] = [
     description:
       'Tasks & Collaboration keeps day-to-day coordination inside the platform: tasks with owners and due dates, team chat, video meetings, follow-ups and shared files — fewer separate tools for teams to juggle.',
     metaDescription:
-      'CANARES ERP Tasks & Collaboration: task management, team chat, video meetings, follow-ups and shared files.',
+      'CANARES Factoryx Tasks & Collaboration: task management, team chat, video meetings, follow-ups and shared files.',
     features: [
       { name: 'Task management', detail: 'Assign tasks with owners and due dates, and track them to completion.' },
       { name: 'Team chat', detail: 'Conversations between colleagues and departments inside the platform.' },
@@ -795,7 +795,7 @@ export const modules: ErpModule[] = [
     description:
       'Field Sales gives teams on the move a simple way to report customer visits and claim expenses, and gives managers one-click approvals and expense reports.',
     metaDescription:
-      'CANARES ERP Field Sales: sales visit reporting, expense claims, one-click approvals and expense reports.',
+      'CANARES Factoryx Field Sales: sales visit reporting, expense claims, one-click approvals and expense reports.',
     features: [
       { name: 'Sales visit reporting', detail: 'Report each customer visit and its outcome from the field.' },
       { name: 'Expense claims', detail: 'Submit travel and visit expenses as they happen.' },
@@ -837,7 +837,7 @@ export const modules: ErpModule[] = [
     description:
       'Security & Administration controls who can see and do what. 21 roles and per-user permissions shape each person’s access, a view-only role serves reviewers and observers, and support tickets and an SOP/ISO document library keep the system and its procedures in order.',
     metaDescription:
-      'CANARES ERP Security & Administration: 21 roles, per-user permissions, view-only role, secure login, support tickets and SOP/ISO document library.',
+      'CANARES Factoryx Security & Administration: 21 roles, per-user permissions, view-only role, secure login, support tickets and SOP/ISO document library.',
     features: [
       { name: '21 roles', detail: 'Roles that reflect how responsibility is divided across a manufacturing business.' },
       { name: 'Per-user permissions', detail: 'Adjust an individual user’s access beyond their role.' },
@@ -876,14 +876,14 @@ export const modules: ErpModule[] = [
     shortName: 'Mobile',
     category: 'platform',
     icon: Smartphone,
-    tagline: 'CANARES ERP in the pocket of every manager and employee.',
+    tagline: 'CANARES Factoryx in the pocket of every manager and employee.',
     description:
       'The interface adapts to phones and tablets, installs to the home screen like an app, and sends notifications — so approvals, attendance and updates don’t wait for someone to reach a desk.',
     metaDescription:
-      'CANARES ERP Mobile: mobile-responsive interface, installable application for Android and iPhone, and notifications.',
+      'CANARES Factoryx Mobile: mobile-responsive interface, installable application for Android and iPhone, and notifications.',
     features: [
       { name: 'Mobile-responsive interface', detail: 'Every screen adapts to phones and tablets.' },
-      { name: 'Installable application', detail: 'Install CANARES ERP to the home screen on Android and iPhone.' },
+      { name: 'Installable application', detail: 'Install CANARES Factoryx to the home screen on Android and iPhone.' },
       { name: 'Notifications', detail: 'Alerts and approval requests reach people on their phones.' },
     ],
     benefits: [

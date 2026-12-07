@@ -81,7 +81,7 @@ function validate(v: FormValues): Errors {
 
 function summarise(v: FormValues): string {
   return [
-    'Demo request — CANARES ERP',
+    'Demo request — CANARES Factoryx',
     '',
     `Name: ${v.name.trim()}`,
     `Company: ${v.company.trim()}`,
@@ -281,7 +281,7 @@ export default function ContactPage() {
 
   const errorList = fieldOrder.filter((f) => errors[f] && touched[f]);
   const mailtoHref = contactEmail
-    ? `mailto:${contactEmail}?subject=${encodeURIComponent(`Demo request — ${values.company.trim() || 'CANARES ERP'}`)}&body=${encodeURIComponent(summary)}`
+    ? `mailto:${contactEmail}?subject=${encodeURIComponent(`Demo request — ${values.company.trim() || 'CANARES Factoryx'}`)}&body=${encodeURIComponent(summary)}`
     : '';
 
   const finished = status === 'success' || status === 'not-connected';
@@ -291,15 +291,15 @@ export default function ContactPage() {
       <PageHero
         crumbs={[{ label: 'Book a demo' }]}
         eyebrow="Book a demo"
-        title="See CANARES ERP working on your factory’s processes."
+        title="See CANARES Factoryx working on your factory’s processes."
         lede="Tell us about your plant and what you would like to see. We will shape the demonstration around your products, your departments and the workflows that matter to you."
       />
 
-      <section className="bg-paper py-16 sm:py-24" aria-label="Demo request">
+      <section className="bg-ivory py-16 sm:py-24" aria-label="Demo request">
         <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-16">
           {/* Form column */}
           <div className="lg:col-span-7">
-            <div className="rounded-[4px] bg-white p-6 shadow-[0_30px_60px_-40px_rgba(12,19,26,0.45)] ring-1 ring-ink-900/10 sm:p-10">
+            <div className="rounded-[10px] border border-line bg-white p-6 shadow-card sm:p-10">
               {finished ? (
                 <div ref={resultRef} tabIndex={-1} className="outline-none" aria-live="polite">
                   {status === 'success' ? (
@@ -309,7 +309,7 @@ export default function ContactPage() {
                       <p className="mt-4 max-w-xl text-[1.02rem] leading-relaxed text-ink-700">
                         We have received your details and will be in touch to arrange a convenient time for your demonstration.
                       </p>
-                      <button type="button" onClick={resetForm} className="btn btn-outline-dark mt-8">
+                      <button type="button" onClick={resetForm} className="btn btn-secondary mt-8">
                         <span>Send another request</span>
                       </button>
                     </div>
@@ -332,20 +332,20 @@ export default function ContactPage() {
                             <Mail className="size-4" aria-hidden="true" />
                           </a>
                         )}
-                        <button type="button" onClick={copySummary} className={cn('btn', contactEmail ? 'btn-outline-dark' : 'btn-dark')}>
+                        <button type="button" onClick={copySummary} className={cn('btn', contactEmail ? 'btn-secondary' : 'btn-primary')}>
                           <span>{copied ? 'Copied' : 'Copy request details'}</span>
                           {copied ? <Check className="size-4" aria-hidden="true" /> : <ClipboardCopy className="size-4" aria-hidden="true" />}
                         </button>
-                        <button type="button" onClick={() => setStatus('idle')} className="btn btn-outline-dark">
+                        <button type="button" onClick={() => setStatus('idle')} className="btn btn-secondary">
                           <span>Edit details</span>
                         </button>
                       </div>
                       <p className="sr-only" aria-live="polite">
                         {copied ? 'Request details copied to clipboard.' : ''}
                       </p>
-                      <details className="mt-8 border-t border-ink-900/10 pt-5" open={showSummary} onToggle={(e) => setShowSummary((e.target as HTMLDetailsElement).open)}>
+                      <details className="mt-8 border-t border-line pt-5" open={showSummary} onToggle={(e) => setShowSummary((e.target as HTMLDetailsElement).open)}>
                         <summary className="cursor-pointer text-sm font-semibold text-ink-900">Show request details</summary>
-                        <pre className="mt-4 overflow-x-auto whitespace-pre-wrap rounded-[2px] bg-paper p-4 font-mono text-[0.78rem] leading-relaxed text-ink-800">{summary}</pre>
+                        <pre className="mt-4 overflow-x-auto whitespace-pre-wrap rounded-[4px] border border-line bg-ivory p-4 font-mono text-[0.78rem] leading-relaxed text-ink-800">{summary}</pre>
                       </details>
                     </div>
                   )}
@@ -495,12 +495,12 @@ export default function ContactPage() {
                             key={c.id}
                             className={cn(
                               'relative inline-flex cursor-pointer select-none items-center gap-2 rounded-full border px-3.5 py-2 text-sm transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal/60',
-                              on ? 'border-ink-900 bg-ink-900 text-white' : 'border-ink-900/20 text-ink-800 hover:border-ink-900/50',
+                              on ? 'border-signal bg-signal-soft text-ink-950' : 'border-line-strong bg-white text-ink-800 hover:border-ink-900/50',
                             )}
                           >
                             <input type="checkbox" className="sr-only" checked={on} onChange={() => toggleInterest(c.name)} />
-                            <span aria-hidden="true" className={cn('flex size-3.5 items-center justify-center rounded-[2px] border', on ? 'border-signal bg-signal' : 'border-ink-900/30')}>
-                              {on && <Check className="size-2.5 text-ink-950" strokeWidth={3} />}
+                            <span aria-hidden="true" className={cn('flex size-3.5 items-center justify-center rounded-[2px] border', on ? 'border-signal-600 bg-signal-600' : 'border-steel-400 bg-white')}>
+                              {on && <Check className="size-2.5 text-white" strokeWidth={3} />}
                             </span>
                             {c.name}
                           </label>
@@ -543,7 +543,7 @@ export default function ContactPage() {
                         id="f-consent"
                         name="consent"
                         type="checkbox"
-                        className="mt-1 size-4 shrink-0 accent-[#f2581b]"
+                        className="mt-1 size-4 shrink-0 accent-[#cf4a1e]"
                         checked={values.consent}
                         onChange={(e) => update('consent', e.target.checked)}
                         onBlur={() => onBlur('consent')}
@@ -582,7 +582,7 @@ export default function ContactPage() {
                     </div>
                   )}
 
-                  <div className="mt-10 flex flex-col gap-5 border-t border-ink-900/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="mt-10 flex flex-col gap-5 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
                     <button type="submit" className="btn btn-primary justify-center sm:justify-start" disabled={status === 'submitting'} aria-disabled={status === 'submitting'}>
                       {status === 'submitting' ? (
                         <>
@@ -618,7 +618,7 @@ export default function ContactPage() {
               <h2 className="heading-lg mt-5 text-ink-950">A demonstration shaped around your plant.</h2>
               <ol className="mt-8 space-y-6">
                 {demoAgenda.map((a, i) => (
-                  <li key={a.title} className="flex gap-5 border-t border-ink-900/12 pt-5">
+                  <li key={a.title} className="flex gap-5 border-t border-line-strong pt-5">
                     <span className="font-mono text-sm text-signal-700">{String(i + 1).padStart(2, '0')}</span>
                     <span>
                       <span className="block font-semibold text-ink-950">{a.title}</span>
@@ -628,11 +628,12 @@ export default function ContactPage() {
                 ))}
               </ol>
 
-              <div className="mt-12 rounded-[4px] bg-ink-950 p-7 text-white">
-                <p className="label-mono text-steel-400">Helpful to have ready</p>
-                <ul className="mt-5 space-y-3">
+              <div className="relative mt-12 overflow-hidden rounded-[8px] border border-line bg-white p-7 shadow-card">
+                <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-signal" />
+                <p className="label-mono text-steel-500">Helpful to have ready</p>
+                <ul className="mt-5 divide-y divide-line border-t border-line">
                   {helpfulToHave.map((h) => (
-                    <li key={h} className="flex gap-3 text-[0.95rem] leading-relaxed text-steel-200">
+                    <li key={h} className="flex gap-3 py-3 text-[0.95rem] leading-relaxed text-ink-800">
                       <span className="mt-[0.62rem] h-px w-3 shrink-0 bg-signal" aria-hidden="true" />
                       {h}
                     </li>

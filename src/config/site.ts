@@ -13,11 +13,14 @@ function clean(value: string | undefined): string {
 }
 
 export const site = {
-  name: 'CANARES ERP',
+  name: 'CANARES Factoryx',
   shortName: 'CANARES',
-  tagline: 'One intelligent operating system for your entire factory.',
+  /** Official tagline. Always written exactly like this. */
+  tagline: 'Human mind leads. Agents deliver.',
+  headline: 'Your entire factory. One intelligent system.',
+  category: 'Intelligent manufacturing platform',
   description:
-    'CANARES ERP is an integrated manufacturing ERP and factory management platform: 18 modules and 109 features connecting engineering, planning, procurement, production, quality, dispatch, finance and people.',
+    'CANARES Factoryx is an intelligent manufacturing platform: 18 modules and 109 features connecting engineering, planning, procurement, production, quality, dispatch, finance and people. Human mind leads. Agents deliver.',
   locale: 'en_IN',
   /** Facts supplied by the product team. Do not change without confirmation. */
   facts: {

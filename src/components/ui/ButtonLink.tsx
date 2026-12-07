@@ -3,7 +3,8 @@ import { ArrowRight } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { cn } from '../../lib/cn';
 
-type Variant = 'primary' | 'outline-light' | 'dark' | 'outline-dark';
+/** `outline-light` / `outline-dark` are legacy names that now render as `secondary`. */
+type Variant = 'primary' | 'secondary' | 'dark' | 'ghost' | 'outline-light' | 'outline-dark';
 
 interface ButtonLinkProps {
   to: string;
@@ -15,8 +16,9 @@ interface ButtonLinkProps {
 }
 
 export function ButtonLink({ to, children, variant = 'primary', size = 'md', arrow = true, className }: ButtonLinkProps) {
+  const v = variant === 'outline-light' || variant === 'outline-dark' ? 'secondary' : variant;
   return (
-    <Link to={to} className={cn('btn', `btn-${variant}`, size === 'sm' && 'btn-sm', className)}>
+    <Link to={to} className={cn('btn', `btn-${v}`, size === 'sm' && 'btn-sm', className)}>
       <span>{children}</span>
       {arrow && <ArrowRight aria-hidden="true" className="btn-arrow size-4" strokeWidth={2} />}
     </Link>

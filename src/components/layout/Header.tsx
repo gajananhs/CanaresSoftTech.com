@@ -86,7 +86,7 @@ export function Header() {
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     cn(
       'relative inline-flex h-full items-center whitespace-nowrap px-2.5 text-[0.88rem] font-medium transition-colors xl:px-3 xl:text-[0.9rem]',
-      isActive ? 'text-white' : 'text-steel-200 hover:text-white',
+      isActive ? 'text-ink-950' : 'text-ink-700 hover:text-ink-950',
       'after:absolute after:inset-x-2.5 xl:after:inset-x-3 after:bottom-0 after:h-0.5 after:origin-left after:bg-signal after:transition-transform after:duration-300',
       isActive ? 'after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100',
     );
@@ -98,13 +98,15 @@ export function Header() {
     <header
       ref={headerRef}
       className={cn(
-        'fixed inset-x-0 top-0 z-50 border-b text-white transition-colors duration-300',
-        scrolled || open ? 'border-white/10 bg-ink-950' : 'border-white/[0.06] bg-ink-950/95',
+        'fixed inset-x-0 top-0 z-50 border-b text-ink-900 transition-[background-color,border-color,box-shadow] duration-300',
+        scrolled || open || mobileOpen
+          ? 'border-line bg-white shadow-[0_10px_30px_-24px_rgba(23,33,43,0.45)]'
+          : 'border-line/70 bg-canvas/95',
       )}
       onMouseLeave={hoverClose}
     >
       <div className="container-x flex h-[4.5rem] items-center gap-6">
-        <Link to="/" className="shrink-0 py-2" aria-label="CANARES ERP — home">
+        <Link to="/" className="shrink-0 py-2" aria-label="CANARES Factoryx — home">
           <Logo />
         </Link>
 
@@ -118,7 +120,7 @@ export function Header() {
                 onClick={() => setOpen(open === 'platform' ? null : 'platform')}
                 className={cn(
                   'relative inline-flex h-full items-center gap-1 whitespace-nowrap px-2.5 text-[0.88rem] font-medium transition-colors xl:px-3 xl:text-[0.9rem]',
-                  open === 'platform' || isPlatformActive ? 'text-white' : 'text-steel-200 hover:text-white',
+                  open === 'platform' || isPlatformActive ? 'text-ink-950' : 'text-ink-700 hover:text-ink-950',
                   'after:absolute after:inset-x-2.5 xl:after:inset-x-3 after:bottom-0 after:h-0.5 after:bg-signal after:transition-transform after:duration-300',
                   open === 'platform' || isPlatformActive ? 'after:scale-x-100' : 'after:scale-x-0',
                 )}
@@ -135,7 +137,7 @@ export function Header() {
                 onClick={() => setOpen(open === 'modules' ? null : 'modules')}
                 className={cn(
                   'relative inline-flex h-full items-center gap-1 whitespace-nowrap px-2.5 text-[0.88rem] font-medium transition-colors xl:px-3 xl:text-[0.9rem]',
-                  open === 'modules' || isModulesActive ? 'text-white' : 'text-steel-200 hover:text-white',
+                  open === 'modules' || isModulesActive ? 'text-ink-950' : 'text-ink-700 hover:text-ink-950',
                   'after:absolute after:inset-x-2.5 xl:after:inset-x-3 after:bottom-0 after:h-0.5 after:bg-signal after:transition-transform after:duration-300',
                   open === 'modules' || isModulesActive ? 'after:scale-x-100' : 'after:scale-x-0',
                 )}
@@ -161,7 +163,7 @@ export function Header() {
           </Link>
           <button
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-sm text-white lg:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-sm text-ink-950 lg:hidden"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
@@ -176,20 +178,20 @@ export function Header() {
       <div
         id={platformId}
         className={cn(
-          'absolute inset-x-0 top-full hidden border-b border-white/10 bg-ink-950 lg:block',
+          'absolute inset-x-0 top-full hidden border-b border-line bg-white shadow-[0_24px_48px_-28px_rgba(23,33,43,0.35)] lg:block',
           'origin-top transition-[opacity,transform,visibility] duration-300 ease-[var(--ease-out-expo)]',
           open === 'platform' ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0',
         )}
         onMouseEnter={() => hoverOpen('platform')}
       >
         <div className="container-x grid grid-cols-12 gap-10 py-10">
-          <div className="col-span-4 border-r border-white/10 pr-10">
-            <p className="eyebrow text-signal">Platform</p>
-            <p className="mt-4 text-2xl font-semibold leading-tight tracking-tight text-white">One system from the drawing board to the dispatch bay.</p>
-            <p className="mt-4 text-sm leading-relaxed text-steel-300">
+          <div className="col-span-4 border-r border-line pr-10">
+            <p className="eyebrow text-signal-700">Platform</p>
+            <p className="mt-4 text-2xl font-semibold leading-tight tracking-tight text-ink-950">One system from the drawing board to the dispatch bay.</p>
+            <p className="mt-4 text-sm leading-relaxed text-steel-600">
               {site.facts.modules} integrated modules and {site.facts.features} features, working from the same information.
             </p>
-            <Link to="/platform" className="link-arrow mt-6 text-sm text-white" tabIndex={open === 'platform' ? 0 : -1}>
+            <Link to="/platform" className="link-arrow mt-6 text-sm text-ink-950" tabIndex={open === 'platform' ? 0 : -1}>
               Explore the platform <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
           </div>
@@ -199,13 +201,13 @@ export function Header() {
                 <Link
                   to={item.to}
                   tabIndex={open === 'platform' ? 0 : -1}
-                  className="group flex items-start justify-between gap-4 border-b border-white/10 py-4 transition-colors hover:border-signal"
+                  className="group flex items-start justify-between gap-4 border-b border-line py-4 transition-colors hover:border-signal"
                 >
                   <span>
-                    <span className="block font-semibold text-white">{item.label}</span>
-                    <span className="mt-1 block text-sm text-steel-300">{item.description}</span>
+                    <span className="block font-semibold text-ink-950">{item.label}</span>
+                    <span className="mt-1 block text-sm text-steel-600">{item.description}</span>
                   </span>
-                  <ArrowUpRight aria-hidden="true" className="mt-1 size-4 shrink-0 text-steel-400 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-signal" />
+                  <ArrowUpRight aria-hidden="true" className="mt-1 size-4 shrink-0 text-steel-500 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-signal-700" />
                 </Link>
               </li>
             ))}
@@ -213,13 +215,13 @@ export function Header() {
               <Link
                 to="/industries"
                 tabIndex={open === 'platform' ? 0 : -1}
-                className="group flex items-start justify-between gap-4 border-b border-white/10 py-4 transition-colors hover:border-signal"
+                className="group flex items-start justify-between gap-4 border-b border-line py-4 transition-colors hover:border-signal"
               >
                 <span>
-                  <span className="block font-semibold text-white">Industries</span>
-                  <span className="mt-1 block text-sm text-steel-300">Where CANARES ERP fits in discrete manufacturing</span>
+                  <span className="block font-semibold text-ink-950">Industries</span>
+                  <span className="mt-1 block text-sm text-steel-600">Where CANARES Factoryx fits in discrete manufacturing</span>
                 </span>
-                <ArrowUpRight aria-hidden="true" className="mt-1 size-4 shrink-0 text-steel-400 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-signal" />
+                <ArrowUpRight aria-hidden="true" className="mt-1 size-4 shrink-0 text-steel-500 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-signal-700" />
               </Link>
             </li>
           </ul>
@@ -229,37 +231,37 @@ export function Header() {
       <div
         id={modulesId}
         className={cn(
-          'absolute inset-x-0 top-full hidden max-h-[calc(100vh-4.5rem)] overflow-y-auto border-b border-white/10 bg-ink-950 lg:block',
+          'absolute inset-x-0 top-full hidden max-h-[calc(100vh-4.5rem)] overflow-y-auto border-b border-line bg-white shadow-[0_24px_48px_-28px_rgba(23,33,43,0.35)] lg:block',
           'origin-top transition-[opacity,transform,visibility] duration-300 ease-[var(--ease-out-expo)]',
           open === 'modules' ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0',
         )}
         onMouseEnter={() => hoverOpen('modules')}
       >
         <div className="container-x py-10">
-          <div className="mb-8 flex items-end justify-between gap-6 border-b border-white/10 pb-6">
+          <div className="mb-8 flex items-end justify-between gap-6 border-b border-line pb-6">
             <div>
-              <p className="eyebrow text-signal">Modules</p>
-              <p className="mt-3 text-2xl font-semibold tracking-tight text-white">
+              <p className="eyebrow text-signal-700">Modules</p>
+              <p className="mt-3 text-2xl font-semibold tracking-tight text-ink-950">
                 {site.facts.modules} modules. {site.facts.features} features. One connected factory.
               </p>
             </div>
-            <Link to="/modules" className="link-arrow text-sm text-white" tabIndex={open === 'modules' ? 0 : -1}>
+            <Link to="/modules" className="link-arrow text-sm text-ink-950" tabIndex={open === 'modules' ? 0 : -1}>
               View the module directory <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
           </div>
           <div className="grid grid-cols-4 gap-x-10 gap-y-8">
             {moduleCategories.map((cat) => (
               <div key={cat.id}>
-                <p className="label-mono mb-3 text-steel-400">{cat.name}</p>
+                <p className="label-mono mb-3 text-steel-500">{cat.name}</p>
                 <ul className="space-y-1">
                   {modulesInCategory(cat.id).map((m) => (
                     <li key={m.slug}>
                       <Link
                         to={`/modules/${m.slug}`}
                         tabIndex={open === 'modules' ? 0 : -1}
-                        className="group flex items-baseline gap-3 py-1 text-[0.95rem] text-steel-100 transition-colors hover:text-white"
+                        className="group flex items-baseline gap-3 py-1 text-[0.95rem] text-ink-800 transition-colors hover:text-ink-950"
                       >
-                        <span className="font-mono text-[0.7rem] text-steel-500 transition-colors group-hover:text-signal">{m.number}</span>
+                        <span className="font-mono text-[0.7rem] text-steel-500 transition-colors group-hover:text-signal-700">{m.number}</span>
                         <span className="underline-offset-4 group-hover:underline">{m.name}</span>
                       </Link>
                     </li>
@@ -283,7 +285,7 @@ function MobileMenu({ open }: { open: boolean }) {
     <div
       id="mobile-menu"
       className={cn(
-        'fixed inset-x-0 bottom-0 top-[4.5rem] overflow-y-auto bg-ink-950 lg:hidden',
+        'fixed inset-x-0 bottom-0 top-[4.5rem] overflow-y-auto bg-white lg:hidden',
         'transition-[opacity,visibility] duration-300',
         open ? 'visible opacity-100' : 'invisible opacity-0',
       )}
@@ -291,7 +293,7 @@ function MobileMenu({ open }: { open: boolean }) {
       inert={!open}
     >
       <nav aria-label="Mobile" className="container-x flex min-h-full flex-col pb-10 pt-4">
-        <ul className="divide-y divide-white/10 border-b border-white/10">
+        <ul className="divide-y divide-line border-b border-line">
           <li>
             <button
               type="button"
@@ -306,7 +308,7 @@ function MobileMenu({ open }: { open: boolean }) {
               <ul className="overflow-hidden">
                 {[...primaryNav.platform, { label: 'Industries', to: '/industries', description: '' }].map((item) => (
                   <li key={item.to}>
-                    <Link to={item.to} className="block py-2.5 pl-1 text-steel-200 hover:text-white">
+                    <Link to={item.to} className="block py-2.5 pl-1 text-ink-700 hover:text-ink-950">
                       {item.label}
                     </Link>
                   </li>
@@ -327,7 +329,7 @@ function MobileMenu({ open }: { open: boolean }) {
             </button>
             <div className={cn('grid transition-[grid-template-rows] duration-300', section === 'modules' ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]')}>
               <div className="overflow-hidden">
-                <Link to="/modules" className="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-signal">
+                <Link to="/modules" className="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-signal-700">
                   All 18 modules <ArrowRight aria-hidden="true" className="size-4" />
                 </Link>
                 {moduleCategories.map((cat) => (
@@ -336,7 +338,7 @@ function MobileMenu({ open }: { open: boolean }) {
                     <ul>
                       {modulesInCategory(cat.id).map((m) => (
                         <li key={m.slug}>
-                          <Link to={`/modules/${m.slug}`} className="flex items-baseline gap-3 py-1.5 text-steel-200 hover:text-white">
+                          <Link to={`/modules/${m.slug}`} className="flex items-baseline gap-3 py-1.5 text-ink-700 hover:text-ink-950">
                             <span className="font-mono text-[0.7rem] text-steel-500">{m.number}</span>
                             {m.name}
                           </Link>
@@ -357,6 +359,7 @@ function MobileMenu({ open }: { open: boolean }) {
           ))}
         </ul>
         <div className="mt-auto pt-10">
+          <p className="mb-4 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-steel-500">{site.tagline}</p>
           <Link to="/contact" className="btn btn-primary w-full">
             Book a demo <ArrowRight aria-hidden="true" className="btn-arrow size-4" />
           </Link>

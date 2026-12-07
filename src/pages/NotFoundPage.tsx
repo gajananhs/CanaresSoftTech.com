@@ -6,7 +6,7 @@ const destinations = [
   { to: '/platform', label: 'Platform', text: 'How the platform connects every department.' },
   { to: '/modules', label: 'Modules', text: 'All 18 modules and their capabilities.' },
   { to: '/automation', label: 'AI & Automation', text: 'Twelve automation workflows, step by step.' },
-  { to: '/industries', label: 'Industries', text: 'Where CANARES ERP fits in manufacturing.' },
+  { to: '/industries', label: 'Industries', text: 'Where CANARES Factoryx fits in manufacturing.' },
   { to: '/integrations', label: 'Integrations', text: 'Tally, IndiaMART, WhatsApp and more.' },
   { to: '/security', label: 'Security', text: 'Roles, permissions and administration.' },
 ];

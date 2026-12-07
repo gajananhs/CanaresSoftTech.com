@@ -1,5 +1,5 @@
 /**
- * Integrations confirmed in the CANARES ERP capability list. Do not add systems here unless the
+ * Integrations confirmed in the CANARES Factoryx capability list. Do not add systems here unless the
  * product team confirms them.
  */
 export interface Integration {
@@ -20,7 +20,7 @@ export const integrations: Integration[] = [
     category: 'Accounting',
     direction: 'two-way',
     directionLabel: 'Two-way synchronisation',
-    summary: 'Invoices created in CANARES ERP are posted to Tally automatically, and two-way synchronisation keeps both systems in step.',
+    summary: 'Invoices created in CANARES Factoryx are posted to Tally automatically, and two-way synchronisation keeps both systems in step.',
     details: ['Automatic invoice posting', 'Two-way synchronisation', 'No manual re-entry by accounts'],
     modules: ['billing-gst-tally'],
   },
@@ -30,7 +30,7 @@ export const integrations: Integration[] = [
     category: 'Lead capture',
     direction: 'inbound',
     directionLabel: 'Inbound leads',
-    summary: 'Enquiries received through IndiaMART flow into the CANARES ERP lead pipeline, where they are assigned automatically.',
+    summary: 'Enquiries received through IndiaMART flow into the CANARES Factoryx lead pipeline, where they are assigned automatically.',
     details: ['Enquiries become leads', 'Source recorded on each lead', 'Automatic assignment and follow-up'],
     modules: ['crm-leads'],
   },
@@ -70,7 +70,7 @@ export const integrations: Integration[] = [
     category: 'Supplier communication',
     direction: 'outbound',
     directionLabel: 'Outbound with confirmation',
-    summary: 'Suppliers can confirm purchase orders from a link, without logging in to CANARES ERP.',
+    summary: 'Suppliers can confirm purchase orders from a link, without logging in to CANARES Factoryx.',
     details: ['One link per purchase order', 'No supplier login needed', 'Confirmation recorded on the PO'],
     modules: ['purchase'],
   },
@@ -80,7 +80,7 @@ export const integrations: Integration[] = [
     category: 'Identity',
     direction: 'built-in',
     directionLabel: 'Single sign-on',
-    summary: 'Employees reach the HR application with single sign-on, using the same login as the rest of CANARES ERP.',
+    summary: 'Employees reach the HR application with single sign-on, using the same login as the rest of CANARES Factoryx.',
     details: ['One login for ERP and HR', 'Attendance, leave and payroll in the HR app'],
     modules: ['hr-attendance'],
   },
@@ -90,7 +90,7 @@ export const integrations: Integration[] = [
     category: 'Data import',
     direction: 'inbound',
     directionLabel: 'Import',
-    summary: 'Purchase orders can be imported into CANARES ERP instead of being re-keyed.',
+    summary: 'Purchase orders can be imported into CANARES Factoryx instead of being re-keyed.',
     details: ['Import instead of re-entry', 'Imported orders follow the standard workflow'],
     modules: ['purchase'],
   },

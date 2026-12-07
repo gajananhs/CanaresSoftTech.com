@@ -55,11 +55,11 @@ export default function SecurityPage() {
         crumbs={[{ label: 'Security' }]}
         eyebrow="Security & administration"
         title="Everyone in the plant gets the access their job needs. Nothing more."
-        lede={`CANARES ERP controls access through ${site.facts.roles} roles, per-user permissions and a view-only role — with secure login, in-system support tickets and a controlled SOP/ISO document library.`}
+        lede={`CANARES Factoryx controls access through ${site.facts.roles} roles, per-user permissions and a view-only role — with secure login, in-system support tickets and a controlled SOP/ISO document library.`}
         actions={<ButtonLink to="/contact">Book a demo</ButtonLink>}
       />
 
-      <section className="bg-paper py-24 sm:py-32" aria-labelledby="matrix-heading">
+      <section className="bg-white py-24 sm:py-32" aria-labelledby="matrix-heading">
         <div className="container-x grid grid-cols-1 gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="flex items-end gap-4" data-reveal>
@@ -73,7 +73,7 @@ export default function SecurityPage() {
             </h2>
             <ul className="mt-8 space-y-5">
               {howItWorks.map((h) => (
-                <li key={h.title} className="border-t border-ink-900/12 pt-5" data-reveal>
+                <li key={h.title} className="border-t border-line pt-5" data-reveal>
                   <p className="font-semibold text-ink-950">{h.title}</p>
                   <p className="mt-1 text-[0.95rem] leading-relaxed text-ink-700">{h.text}</p>
                 </li>
@@ -89,22 +89,29 @@ export default function SecurityPage() {
         </div>
       </section>
 
-      <section className="surface-ink py-24 sm:py-32" aria-labelledby="controls-heading">
+      <section className="border-t border-line bg-ivory py-24 sm:py-32" aria-labelledby="controls-heading">
         <div className="container-x">
-          <SectionHeader tone="light" index="02" eyebrow="Administrative controls" title={<span id="controls-heading">Controls for administrators and the people they support.</span>} align="split" />
-          <ul className="mt-14 grid gap-px overflow-hidden rounded-[3px] bg-white/10 md:grid-cols-2 lg:grid-cols-3">
-            {controls.map((c) => (
-              <li key={c.title} className="bg-ink-950 p-7 sm:p-8" data-reveal>
-                <c.icon className="size-6 text-signal" aria-hidden="true" strokeWidth={1.6} />
-                <h3 className="mt-8 text-xl font-semibold tracking-tight text-white">{c.title}</h3>
-                <p className="mt-3 leading-relaxed text-steel-300">{c.text}</p>
+          <SectionHeader index="02" eyebrow="Administrative controls" title={<span id="controls-heading">Controls for administrators and the people they support.</span>} align="split" />
+          <ul className="mt-14 grid gap-px overflow-hidden rounded-[8px] border border-line bg-line shadow-card md:grid-cols-2 lg:grid-cols-3">
+            {controls.map((c, i) => (
+              <li key={c.title} className="flex flex-col bg-white p-7 sm:p-8" data-reveal>
+                <div className="flex items-start justify-between gap-6">
+                  <span className="flex size-11 items-center justify-center rounded-[8px] bg-signal-soft text-signal-700">
+                    <c.icon className="size-5" aria-hidden="true" strokeWidth={1.7} />
+                  </span>
+                  <span aria-hidden="true" className="font-mono text-xs text-steel-500">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                </div>
+                <h3 className="mt-8 text-xl font-semibold tracking-tight text-ink-950">{c.title}</h3>
+                <p className="mt-3 leading-relaxed text-ink-700">{c.text}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="bg-white py-24 sm:py-32" aria-labelledby="governance-heading">
+      <section className="border-t border-line bg-white py-24 sm:py-32" aria-labelledby="governance-heading">
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionHeader index="03" eyebrow="Process governance" size="lg" title={<span id="governance-heading">Control is also about how work is approved.</span>} />
@@ -116,11 +123,11 @@ export default function SecurityPage() {
               { icon: KeyRound, title: 'Electronic engineering approvals', text: 'Drawings, BOMs and ECR/ECNs are approved in the system before release to production.', to: '/modules/design-engineering' },
               { icon: Eye, title: 'Dispatch permissions', text: 'Goods leave the plant only with dispatch permission recorded.', to: '/modules/dispatch' },
             ].map((g) => (
-              <Link key={g.title} to={g.to} className="group block border-t border-ink-900/15 pt-6" data-reveal>
+              <Link key={g.title} to={g.to} className="group block border-t border-line-strong pt-6 transition-colors hover:border-ink-900" data-reveal>
                 <g.icon className="size-5 text-signal-700" aria-hidden="true" strokeWidth={1.7} />
                 <p className="mt-4 text-lg font-semibold text-ink-950">{g.title}</p>
                 <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-700">{g.text}</p>
-                <span className="link-arrow mt-4 text-sm text-ink-900">
+                <span className="link-arrow mt-4 text-sm text-ink-900 group-hover:text-signal-700">
                   Learn more <ArrowRight className="size-3.5" aria-hidden="true" />
                 </span>
               </Link>

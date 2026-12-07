@@ -1,5 +1,5 @@
 /**
- * Industry segments where CANARES ERP's standard capabilities apply. CANARES ERP is a general
+ * Industry segments where CANARES Factoryx's standard capabilities apply. CANARES Factoryx is a general
  * manufacturing platform; none of these segments implies industry-specific functionality.
  */
 export interface Industry {

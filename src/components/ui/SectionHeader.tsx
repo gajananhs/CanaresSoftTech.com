@@ -6,6 +6,7 @@ interface SectionHeaderProps {
   index?: string;
   title: ReactNode;
   lede?: ReactNode;
+  /** @deprecated Single light theme; kept for compatibility and ignored. */
   tone?: 'light' | 'dark';
   align?: 'left' | 'split';
   size?: 'xl' | 'lg';
@@ -23,14 +24,12 @@ export function SectionHeader({
   index,
   title,
   lede,
-  tone = 'dark',
   align = 'left',
   size = 'xl',
   as: Heading = 'h2',
   className,
   children,
 }: SectionHeaderProps) {
-  const isLight = tone === 'light';
   return (
     <header
       className={cn(
@@ -40,14 +39,14 @@ export function SectionHeader({
     >
       <div className={cn(align === 'split' && 'lg:col-span-7')}>
         {(eyebrow || index) && (
-          <p className={cn('eyebrow mb-6 flex items-center gap-3', isLight ? 'text-steel-300' : 'text-steel-500')} data-reveal>
-            {index && <span className={cn(isLight ? 'text-signal' : 'text-signal-700')}>{index}</span>}
-            {index && eyebrow && <span aria-hidden="true" className={cn('h-px w-8', isLight ? 'bg-white/25' : 'bg-ink-900/25')} />}
+          <p className="eyebrow mb-6 flex items-center gap-3 text-steel-600" data-reveal>
+            {index && <span className="text-signal-700">{index}</span>}
+            {index && eyebrow && <span aria-hidden="true" className="h-px w-8 bg-signal/60" />}
             {eyebrow && <span>{eyebrow}</span>}
           </p>
         )}
         <Heading
-          className={cn(size === 'xl' ? 'heading-xl' : 'heading-lg', isLight ? 'text-white' : 'text-ink-950', 'text-balance')}
+          className={cn(size === 'xl' ? 'heading-xl' : 'heading-lg', 'text-ink-950 text-balance')}
           data-reveal
         >
           {title}
@@ -55,7 +54,7 @@ export function SectionHeader({
       </div>
       {(lede || children) && (
         <div className={cn(align === 'split' ? 'lg:col-span-5 lg:pb-2' : 'mt-6 max-w-2xl')} data-reveal data-reveal-delay="0.1">
-          {lede && <p className={cn('lede text-pretty', isLight ? 'text-steel-200' : 'text-ink-700')}>{lede}</p>}
+          {lede && <p className="lede text-pretty text-steel-600">{lede}</p>}
           {children}
         </div>
       )}

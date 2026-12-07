@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState, type KeyboardEvent } from 'react';
 import { SectionHeader } from '../../ui/SectionHeader';
 import { AppFrame } from '../../previews/AppFrame';
 import { LiveBoardView, ModuleScreenView, SalesOrderView } from '../../previews/Screens';
@@ -11,7 +11,7 @@ const shop = moduleBySlug('shop-floor')!;
 const quality = moduleBySlug('quality')!;
 const stock = moduleBySlug('inventory')!;
 
-/** Screens and annotations follow the CANARES ERP product walkthrough. */
+/** Screens and annotations follow the CANARES Factoryx product walkthrough. */
 const screens = [
   {
     id: 'board',
@@ -90,36 +90,61 @@ const screens = [
 /** Section 8 — product showcase (Experience B). */
 export function HomeShowcase() {
   const [active, setActive] = useState(0);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const screen = screens[active];
+
+  /** Arrow keys, Home and End move between the screen tabs (in addition to Tab + Enter/Space). */
+  const onTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
+    const n = screens.length;
+    let next: number | null = null;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % n;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + n) % n;
+    if (e.key === 'Home') next = 0;
+    if (e.key === 'End') next = n - 1;
+    if (next !== null) {
+      e.preventDefault();
+      setActive(next);
+      tabRefs.current[next]?.focus();
+    }
+  };
+
   return (
-    <section className="surface-dark relative overflow-hidden py-24 sm:py-32 lg:py-40" aria-labelledby="showcase-heading">
-      <div className="container-x">
+    <section className="relative overflow-hidden bg-white py-24 sm:py-32 lg:py-40" aria-labelledby="showcase-heading">
+      {/* Faint drafting grid behind the product stage, faded out at the edges. */}
+      <div
+        aria-hidden="true"
+        className="grid-blueprint pointer-events-none absolute inset-x-0 bottom-0 top-[38%] [mask-image:radial-gradient(ellipse_70%_60%_at_40%_45%,black,transparent)]"
+      />
+      <div className="container-x relative">
         <SectionHeader
-          tone="light"
           index="07"
-          eyebrow="Inside CANARES ERP"
+          eyebrow="Inside CANARES Factoryx"
           title={<span id="showcase-heading">Screens built for the people who do the work.</span>}
-          lede="Stage chips, one-tap next steps and forms that carry information forward. These previews are recreated from the CANARES ERP product walkthrough using sample data."
+          lede="Stage chips, one-tap next steps and forms that carry information forward. These previews are recreated from the CANARES Factoryx product walkthrough using sample data."
           align="split"
         />
 
         <div className="mt-14">
-          <div role="tablist" aria-label="Product screens" className="no-scrollbar -mx-5 flex gap-1 relative overflow-x-auto border-b border-white/10 px-5 sm:mx-0 sm:px-0">
+          <div role="tablist" aria-label="Product screens" className="no-scrollbar -mx-5 flex gap-1 relative overflow-x-auto border-b border-line px-5 sm:mx-0 sm:px-0">
             {screens.map((s, i) => (
               <button
                 key={s.id}
+                ref={(el) => {
+                  tabRefs.current[i] = el;
+                }}
                 role="tab"
                 type="button"
                 id={`show-tab-${s.id}`}
                 aria-selected={i === active}
                 aria-controls="show-panel"
                 onClick={() => setActive(i)}
+                onKeyDown={(e) => onTabKeyDown(e, i)}
                 className={cn(
                   'relative shrink-0 px-4 py-3.5 text-[0.95rem] font-medium transition-colors',
-                  i === active ? 'text-white' : 'text-steel-400 hover:text-white',
+                  i === active ? 'text-ink-950' : 'text-steel-600 hover:text-ink-950',
                 )}
               >
-                <span className="mr-2 font-mono text-[0.68rem] text-steel-500">{String(i + 1).padStart(2, '0')}</span>
+                <span className={cn('mr-2 font-mono text-[0.68rem]', i === active ? 'text-signal-700' : 'text-steel-500')}>{String(i + 1).padStart(2, '0')}</span>
                 {s.name}
                 <span aria-hidden="true" className={cn('absolute inset-x-3 -bottom-px h-0.5 bg-signal transition-transform duration-300', i === active ? 'scale-x-100' : 'scale-x-0')} />
               </button>
@@ -133,17 +158,17 @@ export function HomeShowcase() {
                   {screen.render()}
                 </AppFrame>
               </div>
-              <PreviewNote className="mt-4" tone="light">
+              <PreviewNote className="mt-4">
                 Interface preview recreated from the product walkthrough · sample data, names masked
               </PreviewNote>
             </div>
-            <ol key={`${screen.id}-notes`} className="space-y-7 lg:col-span-4 lg:pt-4">
+            <ol key={`${screen.id}-notes`} className="divide-y divide-line border-y border-line lg:col-span-4 lg:mt-4 lg:self-start">
               {screen.notes.map(([title, text], i) => (
-                <li key={title} className="page-enter flex gap-4" style={{ animationDelay: `${0.08 * i}s` }}>
-                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-signal font-mono text-xs text-signal">{i + 1}</span>
+                <li key={title} className="page-enter flex gap-4 py-6" style={{ animationDelay: `${0.08 * i}s` }}>
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-signal/60 bg-white font-mono text-xs font-medium text-signal-700">{i + 1}</span>
                   <span>
-                    <span className="block font-semibold text-white">{title}</span>
-                    <span className="mt-1 block text-[0.95rem] leading-relaxed text-steel-300">{text}</span>
+                    <span className="block font-semibold text-ink-950">{title}</span>
+                    <span className="mt-1 block text-[0.95rem] leading-relaxed text-steel-600">{text}</span>
                   </span>
                 </li>
               ))}

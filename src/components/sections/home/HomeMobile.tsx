@@ -5,14 +5,14 @@ import { PreviewNote } from '../../ui/PreviewNote';
 
 const features = [
   { icon: MonitorSmartphone, title: 'Mobile-responsive interface', text: 'Every screen adapts to phones and tablets — the same system, not a cut-down app.' },
-  { icon: Download, title: 'Installable application', text: 'Install CANARES ERP to the home screen on Android and iPhone, straight from the browser.' },
+  { icon: Download, title: 'Installable application', text: 'Install CANARES Factoryx to the home screen on Android and iPhone, straight from the browser.' },
   { icon: Bell, title: 'Notifications', text: 'Approval requests and alerts reach people wherever they are.' },
 ];
 
 /** Section 11 — mobile accessibility. */
 export function HomeMobile() {
   return (
-    <section className="relative overflow-hidden bg-paper-2 py-24 sm:py-32 lg:py-40" aria-labelledby="mobile-heading">
+    <section className="relative overflow-hidden border-t border-line bg-mist py-24 sm:py-32 lg:py-40" aria-labelledby="mobile-heading">
       <div className="container-x grid items-center gap-16 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <SectionHeader
@@ -25,7 +25,7 @@ export function HomeMobile() {
           <ul className="mt-10 space-y-6">
             {features.map((f) => (
               <li key={f.title} className="flex gap-4" data-reveal>
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ink-900 text-signal">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-line bg-white text-signal-700 shadow-hair">
                   <f.icon className="size-[1.1rem]" aria-hidden="true" strokeWidth={1.7} />
                 </span>
                 <span>
