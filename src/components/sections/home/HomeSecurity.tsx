@@ -17,8 +17,8 @@ const points = [
 export function HomeSecurity() {
   return (
     <section className="relative overflow-hidden border-t border-line bg-white py-24 sm:py-32 lg:py-40" aria-labelledby="security-heading">
-      <div className="container-x grid gap-16 lg:grid-cols-12 lg:gap-14">
-        <div className="lg:col-span-5">
+      <div className="container-x grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-14">
+        <div className="min-w-0 lg:col-span-5">
           <p className="eyebrow flex items-center gap-3 text-steel-600" data-reveal>
             <span className="text-signal-700">09</span>
             <span aria-hidden="true" className="h-px w-8 bg-signal/60" />
@@ -44,7 +44,7 @@ export function HomeSecurity() {
             Security &amp; administration <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           <div data-reveal>
             <PermissionMatrix highlightRole="View-only" />
             <PreviewNote className="mt-4">

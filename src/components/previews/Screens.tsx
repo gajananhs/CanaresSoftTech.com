@@ -52,7 +52,7 @@ export function DataTable({ screen, dense = false, showTitle = false }: { screen
   // Size columns by an estimate of their widest content in px: mono headers and codes run wider than
   // sans text, and status pills need room for their dot and padding. 20px covers the cell padding.
   const cellPx = (cell: string, c: number) => {
-    if (c === screen.statusColumn) return cell.length * 6.3 + 22;
+    if (c === screen.statusColumn) return cell.length * 6.5 + 30;
     if (numeric[c] || (c === 0 && codeCell.test(cell))) return cell.length * 6;
     return cell.length * 5.6;
   };
@@ -335,31 +335,33 @@ export function ProductionMeetingView() {
           { k: 'Completed yesterday', v: '21' },
           { k: 'Blocked', v: '2', alert: true },
         ].map((t) => (
-          <div key={t.k} className={cn(card, 'p-2.5')}>
-            <p className={cn('flex items-center gap-1.5 truncate', monoLabel)}>
-              {t.alert && <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-alert" />}
-              <span className="truncate">{t.k}</span>
+          <div key={t.k} className={cn(card, 'flex flex-col justify-between p-2.5')}>
+            <p className={cn('flex items-start gap-1.5 leading-snug', monoLabel)}>
+              {t.alert && <span aria-hidden="true" className="mt-[0.2rem] size-1.5 shrink-0 rounded-full bg-alert" />}
+              <span>{t.k}</span>
             </p>
             <p className={cn('mt-1 text-lg font-semibold leading-tight tabular', t.alert ? 'text-[#a3302a]' : 'text-ink-950')}>{t.v}</p>
           </div>
         ))}
       </div>
-      <div className="grid grid-cols-5 gap-1.5">
-        {meetingCols.map((col) => (
-          <div key={col.stage} className="min-w-0 rounded-[6px] border border-line bg-ivory p-1.5">
-            <p className="mb-1.5 flex items-center justify-between gap-1 px-0.5 font-mono text-[0.55rem] uppercase tracking-[0.04em] text-steel-500">
-              <span className="truncate">{col.stage}</span>
-              <span className="rounded-full border border-line bg-white px-1.5 text-[0.52rem] font-medium tabular text-ink-900">{col.items.length}</span>
-            </p>
-            <div className="space-y-1">
-              {col.items.map((it) => (
-                <div key={it} className="truncate rounded-[4px] border border-line bg-white px-1.5 py-[0.3rem] text-[0.58rem] text-ink-800 shadow-[0_1px_1px_rgb(23_33_43/0.04)]">
-                  {it}
-                </div>
-              ))}
+      <div className="overflow-x-auto">
+        <div className="grid min-w-[31rem] grid-cols-5 gap-1.5">
+          {meetingCols.map((col) => (
+            <div key={col.stage} className="min-w-0 rounded-[6px] border border-line bg-ivory p-1.5">
+              <p className="mb-1.5 flex items-center justify-between gap-1 px-0.5 font-mono text-[0.55rem] uppercase tracking-[0.04em] text-steel-500">
+                <span className="truncate">{col.stage}</span>
+                <span className="rounded-full border border-line bg-white px-1.5 text-[0.52rem] font-medium tabular text-ink-900">{col.items.length}</span>
+              </p>
+              <div className="space-y-1">
+                {col.items.map((it) => (
+                  <div key={it} className="truncate rounded-[4px] border border-line bg-white px-1.5 py-[0.3rem] text-[0.58rem] text-ink-800 shadow-[0_1px_1px_rgb(23_33_43/0.04)]">
+                    {it}
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
       <div className="flex items-start gap-2 rounded-[6px] border border-alert/25 bg-alert-soft px-2.5 py-2 text-[0.62rem] leading-snug text-[#8f2a24]">
         <AlertTriangle className="mt-px size-3 shrink-0" aria-hidden="true" />

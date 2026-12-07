@@ -103,7 +103,7 @@ export default function SecurityPage() {
                     {String(i + 1).padStart(2, '0')}
                   </span>
                 </div>
-                <h3 className="mt-8 text-xl font-semibold tracking-tight text-ink-950">{c.title}</h3>
+                <h3 className="mt-6 text-xl font-semibold tracking-tight text-ink-950 sm:mt-8">{c.title}</h3>
                 <p className="mt-3 leading-relaxed text-ink-700">{c.text}</p>
               </li>
             ))}

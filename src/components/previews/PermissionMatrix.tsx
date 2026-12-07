@@ -36,7 +36,7 @@ export function PermissionMatrix({ highlightRole }: { highlightRole?: string; /*
         <caption className="sr-only">Illustrative role permission matrix: access level per module for a subset of roles</caption>
         <thead>
           <tr className="border-b border-line bg-ivory">
-            <th scope="col" className="px-4 py-3 font-mono text-[0.6rem] font-medium uppercase tracking-[0.08em] text-steel-500">
+            <th scope="col" className="sticky left-0 z-[1] bg-ivory px-4 py-3 font-mono text-[0.6rem] font-medium uppercase tracking-[0.08em] text-steel-500">
               Role
             </th>
             {columns.map((c) => (
@@ -53,7 +53,10 @@ export function PermissionMatrix({ highlightRole }: { highlightRole?: string; /*
               <tr key={r.role} className={cn('border-b border-line last:border-0', highlighted && 'bg-signal-soft/70')}>
                 <th
                   scope="row"
-                  className={cn('whitespace-nowrap px-4 py-2.5 text-[0.8rem] font-semibold text-ink-900', highlighted && 'shadow-[inset_3px_0_0_var(--color-signal)]')}
+                  className={cn(
+                    'sticky left-0 z-[1] whitespace-nowrap px-4 py-2.5 text-[0.8rem] font-semibold text-ink-900',
+                    highlighted ? 'bg-[#fef2ed] shadow-[inset_3px_0_0_var(--color-signal)]' : 'bg-white',
+                  )}
                 >
                   {r.role}
                 </th>

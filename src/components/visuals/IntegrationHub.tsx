@@ -66,7 +66,7 @@ export function IntegrationHub(_props: { /** @deprecated Single light theme; ign
   const right = rightIds.map((id) => integrations.find((i) => i.id === id)!);
   return (
     <div className="grid items-stretch gap-6 lg:grid-cols-[1fr_17rem_1fr] lg:gap-0">
-      <div className="flex flex-col justify-around gap-4">
+      <div className="flex flex-col justify-around gap-4 sm:grid sm:grid-cols-2 lg:flex">
         {left.map((i) => (
           <Node key={i.id} i={i} side="left" />
         ))}
@@ -90,7 +90,7 @@ export function IntegrationHub(_props: { /** @deprecated Single light theme; ign
           </ul>
         </div>
       </div>
-      <div className="flex flex-col justify-around gap-4">
+      <div className="flex flex-col justify-around gap-4 sm:grid sm:grid-cols-2 lg:flex">
         {right.map((i) => (
           <Node key={i.id} i={i} side="right" />
         ))}

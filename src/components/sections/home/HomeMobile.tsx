@@ -13,8 +13,8 @@ const features = [
 export function HomeMobile() {
   return (
     <section className="relative overflow-hidden border-t border-line bg-mist py-24 sm:py-32 lg:py-40" aria-labelledby="mobile-heading">
-      <div className="container-x grid items-center gap-16 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+      <div className="container-x grid grid-cols-1 items-center gap-16 lg:grid-cols-12">
+        <div className="min-w-0 lg:col-span-5">
           <SectionHeader
             index="10"
             eyebrow="Mobile"
@@ -36,8 +36,8 @@ export function HomeMobile() {
             ))}
           </ul>
         </div>
-        <div className="lg:col-span-7">
-          <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-5 relative overflow-x-auto px-5 pb-4 sm:mx-0 sm:justify-center sm:overflow-visible sm:px-0" data-reveal>
+        <div className="min-w-0 lg:col-span-7">
+          <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-5 relative overflow-x-auto px-5 pb-12 sm:mx-0 sm:pb-4 sm:justify-center sm:overflow-visible sm:px-0" data-reveal>
             <PhoneFrame label="Live board" className="snap-center sm:translate-y-10">
               <MobileLiveBoard />
             </PhoneFrame>
@@ -48,7 +48,7 @@ export function HomeMobile() {
               <MobileAttendance />
             </PhoneFrame>
           </div>
-          <PreviewNote className="mt-10 justify-center" />
+          <PreviewNote className="mt-2 justify-center sm:mt-10" />
         </div>
       </div>
     </section>

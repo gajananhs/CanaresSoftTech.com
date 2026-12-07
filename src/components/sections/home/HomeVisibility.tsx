@@ -89,8 +89,8 @@ export function HomeVisibility() {
           lede="Dashboards draw on the work recorded in every module. Leadership, planners and supervisors see the same picture — at the level of detail each of them needs."
         />
 
-        <div className="mt-16 grid gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-4">
+        <div className="mt-16 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="min-w-0 lg:col-span-4">
             <div role="tablist" aria-label="Visibility views" aria-orientation="vertical" className="space-y-1.5">
               {views.map((v, i) => {
                 const Icon = v.icon;
@@ -136,7 +136,7 @@ export function HomeVisibility() {
               })}
             </div>
           </div>
-          <div className="lg:col-span-8">
+          <div className="min-w-0 lg:col-span-8">
             <div ref={frameRef} id="vis-panel" role="tabpanel" aria-labelledby={`vis-tab-${view.id}`}>
               <div key={view.id} className="page-enter">
                 <AppFrame title={view.name} active="dashboards" actingAs={view.actingAs}>

@@ -151,8 +151,8 @@ export function HomeShowcase() {
             ))}
           </div>
 
-          <div id="show-panel" role="tabpanel" aria-labelledby={`show-tab-${screen.id}`} className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-14">
-            <div className="lg:col-span-8">
+          <div id="show-panel" role="tabpanel" aria-labelledby={`show-tab-${screen.id}`} className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="min-w-0 lg:col-span-8">
               <div key={screen.id} className="page-enter">
                 <AppFrame title={screen.title} active={screen.active}>
                   {screen.render()}
