@@ -6,8 +6,8 @@ import { cn } from '../../lib/cn';
  */
 export function PreviewNote({ className, children }: { /** @deprecated ignored */ tone?: 'light' | 'dark'; className?: string; children?: React.ReactNode }) {
   return (
-    <p className={cn('label-mono flex items-center gap-2 text-steel-500', className)}>
-      <span aria-hidden="true" className="inline-block size-1.5 rounded-full bg-signal" />
+    <p className={cn('label-mono flex items-start gap-2 leading-[1.5] text-steel-500', className)}>
+      <span aria-hidden="true" className="mt-[0.42em] inline-block size-1.5 shrink-0 rounded-full bg-signal" />
       {children ?? 'Interface preview · illustrative sample data'}
     </p>
   );

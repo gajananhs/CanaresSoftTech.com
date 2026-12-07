@@ -392,7 +392,8 @@
     min-height: 3rem;
     padding: 0.75rem 0.9rem;
     background: #fff;
-    border: 1px solid var(--color-line-strong);
+    /* steel-400 keeps the field boundary at 3:1 against white (WCAG 1.4.11). */
+    border: 1px solid var(--color-steel-400);
     border-radius: 4px;
     font-size: 1rem;
     color: var(--color-ink-900);
@@ -401,10 +402,11 @@
       box-shadow 0.2s;
   }
   .field-input::placeholder {
-    color: var(--color-steel-400);
+    /* Lighter than entered text but still 4.5:1 on white. */
+    color: #6b7782;
   }
   .field-input:hover {
-    border-color: var(--color-steel-400);
+    border-color: var(--color-steel-600);
   }
   .field-input:focus {
     outline: none;

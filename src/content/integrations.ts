@@ -81,7 +81,7 @@ export const integrations: Integration[] = [
     direction: 'built-in',
     directionLabel: 'Single sign-on',
     summary: 'Employees reach the HR application with single sign-on, using the same login as the rest of CANARES Factoryx.',
-    details: ['One login for ERP and HR', 'Attendance, leave and payroll in the HR app'],
+    details: ['One login for CANARES Factoryx and HR', 'Attendance, leave and payroll in the HR app'],
     modules: ['hr-attendance'],
   },
   {

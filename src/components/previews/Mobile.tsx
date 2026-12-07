@@ -9,7 +9,7 @@ export function PhoneFrame({ children, label, className }: { children: ReactNode
       role="img"
       aria-label={`Mobile interface preview: ${label}`}
       className={cn(
-        'relative w-[15.5rem] shrink-0 rounded-[2.1rem] border border-line-strong bg-ivory p-[0.42rem] shadow-float',
+        'relative w-[15.5rem] shrink-0 rounded-[2.1rem] border border-line-strong bg-ivory p-[0.42rem] shadow-pop sm:shadow-float',
         className,
       )}
     >

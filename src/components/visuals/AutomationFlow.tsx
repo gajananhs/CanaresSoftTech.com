@@ -254,7 +254,7 @@ export function AutomationFlow({ ids, showComparison = true }: AutomationFlowPro
                         }}
                         className={cn(
                           'relative flex w-full max-w-[7.75rem] flex-col items-center gap-1.5 rounded-[8px] border bg-white px-1.5 pb-2 pt-2.5 text-center transition-all duration-500',
-                          state === 'pending' ? 'border-line opacity-60 hover:opacity-100' : st.border,
+                          state === 'pending' ? 'border-dashed border-line-strong hover:border-ink-900/40' : st.border,
                           state === 'active' && cn('shadow-pop ring-4', st.ring),
                         )}
                         aria-label={`Step ${i + 1}: ${s.label} — ${k ? automationKinds[k].label : actorLabel[s.actor]}`}

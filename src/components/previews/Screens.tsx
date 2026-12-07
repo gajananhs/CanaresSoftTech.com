@@ -52,9 +52,9 @@ export function DataTable({ screen, dense = false, showTitle = false }: { screen
   // Size columns by an estimate of their widest content in px: mono headers and codes run wider than
   // sans text, and status pills need room for their dot and padding. 20px covers the cell padding.
   const cellPx = (cell: string, c: number) => {
-    if (c === screen.statusColumn) return cell.length * 6.5 + 30;
+    if (c === screen.statusColumn) return cell.length * 6.5 + 27;
     if (numeric[c] || (c === 0 && codeCell.test(cell))) return cell.length * 6;
-    return cell.length * 5.6;
+    return [...cell].reduce((w, ch) => w + (/[A-Z0-9]/.test(ch) ? 6.6 : 5.4), 0);
   };
   const weights = screen.columns.map((col, c) => 20 + Math.max(30, col.length * 5.9, ...screen.rows.map((row) => cellPx(row[c] ?? '', c))));
   const totalWeight = weights.reduce((sum, w) => sum + w, 0);
@@ -72,7 +72,7 @@ export function DataTable({ screen, dense = false, showTitle = false }: { screen
         <thead>
           <tr className="border-b border-line bg-ivory">
             {screen.columns.map((col, c) => (
-              <th key={col} scope="col" className={cn('truncate px-2.5 py-[0.45rem]', monoLabel, numeric[c] && 'text-right')}>
+              <th key={col} scope="col" className={cn('truncate px-2 py-[0.45rem] sm:px-2.5', monoLabel, numeric[c] && 'text-right')}>
                 {col}
               </th>
             ))}
@@ -85,7 +85,7 @@ export function DataTable({ screen, dense = false, showTitle = false }: { screen
                 <td
                   key={c}
                   className={cn(
-                    'truncate px-2.5 text-[0.66rem] text-ink-800',
+                    'truncate px-2 text-[0.66rem] text-ink-800 sm:px-2.5',
                     dense ? 'py-[0.45rem]' : 'py-[0.6rem]',
                     c === 0 && 'font-medium text-ink-950',
                     c === 0 && codeCell.test(cell) && 'font-mono text-[0.62rem]',
